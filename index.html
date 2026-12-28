@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анхбаярын Анар — UI/UX Engineer</title>
+<meta name="description" content="Анхбаярын Анар — UI/UX Engineer оюутан. Заалт AI хуулийн платформ, Loomi санхүүгийн апп, MFCS Android апп зэрэг төслүүд.">
+<meta property="og:type" content="website"><meta property="og:title" content="Анхбаярын Анар — UI/UX Engineer">
+<meta property="og:description" content="Дизайн ба кодын хоорондох гүүр. Заалт · Loomi · MFCS төслүүдийн case study.">
+<meta property="og:image" content="https://anar-portfolio-omega.vercel.app/img/og.jpg"><meta property="og:url" content="https://anar-portfolio-omega.vercel.app/">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#07090e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%237c5cff%27/><text x=%2716%27 y=%2721%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2713%27 fill=%27white%27 text-anchor=%27middle%27>АА</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:90px}body{background:#07090e;color:#aeb5c8;font:16px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}h1,h2,h3,b{color:#fff;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.5vw,40px)}h3{font-size:22px}
+.w{max-width:1200px;margin:auto;padding:0 20px}section{padding:64px 0}p{margin-top:12px}
+.skip{position:absolute;left:-999px;top:8px;background:#7c5cff;color:#fff;padding:8px 14px;border-radius:8px;z-index:9}.skip:focus{left:8px}
+nav{position:sticky;top:0;background:#07090ef2;backdrop-filter:blur(8px);border-bottom:1px solid #1f2532;z-index:5}
+nav .w,.row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-block:18px}
+nav .row a{padding:4px 0;border-bottom:2px solid #0000}nav .row a:hover{color:#fff}nav a[aria-current]{color:#fff;border-bottom-color:#7c5cff}
+.logo{display:flex;align-items:center;gap:10px}.logo i{font-style:normal;display:grid;place-content:center;width:34px;height:34px;border-radius:9px;background:#7c5cff;color:#fff;font-weight:700;font-size:13px}
+.e{font:500 13px 'JetBrains Mono',monospace;color:#9c84ff;text-transform:uppercase;letter-spacing:.1em}
+.btn{display:inline-block;background:#7c5cff;color:#fff;border:0;border-radius:99px;padding:13px 28px;margin:20px 8px 0 0;font:600 16px Inter,sans-serif;cursor:pointer}
+.alt{background:#171c27;border:1px solid #333a4b}.alt[aria-pressed=true]{border-color:#7c5cff;background:#1d1838}
+.sm{padding:9px 18px;font-size:14px;margin-top:12px}
+.g{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:40px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
+.c{display:block;background:#10141c;border:1px solid #1f2532;border-radius:24px;padding:32px}
+a.c:hover{border-color:#7c5cff}
+.pr{display:flex;flex-wrap:wrap;gap:40px;align-items:center;margin-top:32px}.pr>div:last-child{flex:1 1 320px}
+.th{flex:1 1 280px;max-width:440px;height:300px;border-radius:16px;padding:36px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:4%;background:linear-gradient(135deg,var(--a),#171c29 40%,var(--z))}
+.th.big{max-width:none;height:auto;min-height:320px;padding:clamp(20px,5vw,64px)}
+.bf{width:100%;max-height:100%;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #333a4b;box-shadow:0 20px 50px -12px #000a}
+.bf:before{content:"";display:block;height:22px;background:#e9edf3 radial-gradient(circle at 12px 11px,#ff6b82 4px,#0000 5px),radial-gradient(circle at 26px 11px,#ffc857 4px,#0000 5px),radial-gradient(circle at 40px 11px,#3ddb96 4px,#0000 5px)}
+.bf img{display:block;width:100%;height:auto}.th:not(.big) .bf img{height:210px;object-fit:cover;object-position:top}
+.shot{display:block;width:min(170px,40%);height:auto;border-radius:22px;border:1px solid #2a2f3c;box-shadow:0 24px 60px -16px #000c;flex:none}
+.th:not(.big) .shot:nth-child(2){transform:translateY(-8%)}.big .shot{width:min(230px,22%)}.big .shot:nth-child(even){transform:translateY(-5%)}
+.t{display:inline-block;border:1px solid #333a4b;border-radius:99px;padding:0 12px;margin:12px 6px 0 0;font-size:13px}
+.venn{display:flex;justify-content:center;align-items:center;margin-top:30px}
+.venn span{width:min(210px,40vw);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;color:#fff;background:#7c5cff99;mix-blend-mode:screen}
+.venn span+span{background:#38d9f077;margin-left:-55px}
+.band{text-align:center;border-color:#7c5cff;background:linear-gradient(90deg,#7c5cff2e,#38d9f014);padding:64px 24px}
+.st{font:500 clamp(28px,4vw,40px)/1.1 'JetBrains Mono',monospace;color:#9c84ff;letter-spacing:-.02em}
+.sts{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:8px 0 24px}
+.fd{display:grid;gap:8px 24px;grid-template-columns:110px 1fr;align-items:start;padding:20px 0;border-top:1px solid #1f2532}.fd p{margin:0}.fd .st{font-size:28px}
+@media(max-width:600px){.fd{grid-template-columns:1fr}.gal .tall{flex-direction:column}.gal .tall .bf{max-width:none;width:100%}}
+figure{margin:0}figcaption{font-size:14px;margin-top:12px}
+.gal{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));margin-top:40px;align-items:start}
+.gal .bf img{max-height:560px;object-fit:cover;object-position:top}
+.gal .tall{display:flex;gap:24px;align-items:flex-start}.gal .tall .bf{max-width:260px;flex:none;border-radius:24px}.gal .tall .bf:before{height:14px}
+.pg{display:grid;gap:32px 24px;grid-template-columns:repeat(4,1fr);margin-top:40px}@media(max-width:800px){.pg{grid-template-columns:repeat(2,1fr);gap:24px 14px}}main:focus{outline:none}
+.pg img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #2a2f3c}
+.oth{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));margin-top:32px}
+.ini{display:grid;place-content:center;width:120px;height:120px;border-radius:28px;background:linear-gradient(135deg,#7c5cff,#38d9f0);color:#fff;font-size:44px;font-weight:700;box-shadow:0 8px 48px -8px #7c5cff6b}
+dl{display:grid;gap:4px 0;margin-top:20px}dt{font:500 13px 'JetBrains Mono',monospace;color:#878fa5;text-transform:uppercase;letter-spacing:.08em;margin-top:14px}dd{margin:0;color:#fff}
+/* MFCS phone mockups */
+.ph{container-type:inline-size;width:min(200px,46%);aspect-ratio:9/19;background:#000;border:2px solid #2a2a2a;border-radius:24px;padding:16px 10px 0;position:relative;overflow:hidden;color:#fff;font-family:Inter,sans-serif;box-shadow:0 24px 60px -16px #000c;flex:none}
+.big .ph{width:min(240px,30%)}.big .ph:nth-child(2){transform:translateY(-6%)}
+.ph *{margin:0;line-height:1.25}.ph .hd{display:flex;justify-content:space-between;align-items:center;font-size:7cqw}
+.ph .lg{color:#e10600;font-weight:800;letter-spacing:.02em}.ph .lv{background:#e10600;border-radius:4cqw;font-size:4.6cqw;font-weight:700;padding:1.2cqw 3cqw}
+.ph .dh{font-size:4.4cqw;color:#9a9a9a;font-weight:700;margin:6cqw 0 2.5cqw}
+.ph .ev{border-radius:4cqw;overflow:hidden;background:#141414;margin-bottom:3.5cqw}
+.ph .po{height:30cqw;background:linear-gradient(115deg,#5a0a07,#0a0a0a 55%),#000;position:relative;display:flex;align-items:flex-end;padding:3cqw}
+.ph .po:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#0000 0 14cqw,#e1060022 14cqw 15cqw)}
+.ph .po b{font-size:8cqw;font-weight:900;color:#ffffff1f;position:absolute;right:3cqw;top:2cqw}
+.ph .et{font-size:4.6cqw;font-weight:700;padding:2.5cqw 3cqw 0}.ph .tm{font-size:4cqw;color:#8a8a8a;padding:1cqw 3cqw 3cqw}
+.ph .bn{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#0b0b0b;border-top:1px solid #222;padding:2.5cqw 0 4cqw;font-size:3.2cqw;color:#777;text-align:center}
+.ph .bn span:before{content:attr(data-i);display:block;font-size:6cqw;margin-bottom:.5cqw}.ph .bn .on{color:#e10600}
+.ph .bdg{background:#e10600;font-size:3.8cqw;font-weight:700;border-radius:1.5cqw;padding:.8cqw 2cqw;position:relative;z-index:1}
+.ph .cd{display:flex;justify-content:space-between;margin-top:3cqw}.ph .cd span{background:#161616;border:1px solid #2a2a2a;border-radius:3cqw;width:21cqw;padding:2.5cqw 0;text-align:center;font-size:3.4cqw;color:#8a8a8a}
+.ph .cd b{display:block;font:700 8cqw 'JetBrains Mono',monospace;color:#fff}
+.ph .rm{margin-top:5cqw;background:#e10600;border-radius:3cqw;text-align:center;font-size:4.4cqw;font-weight:700;padding:3cqw}
+.ph .ft{display:flex;justify-content:space-between;align-items:center;background:#141414;border-radius:3cqw;padding:3cqw;margin-bottom:3cqw;font-size:3.8cqw}
+.ph .ft i{font-style:normal;color:#3ddb96;font-size:3.2cqw;font-weight:700;border:1px solid #3ddb96;border-radius:2cqw;padding:.5cqw 1.5cqw}
+.ph .sp{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 45%,#3a0402,#000 60%)}
+.ph .sp .lg{font-size:20cqw}.ph .sp small{font-size:4cqw;color:#999;letter-spacing:.2em;margin-top:2cqw;display:block}
+input,textarea{width:100%;margin-top:14px;background:#07090e;border:1px solid #333a4b;border-radius:12px;padding:14px;color:#fff;font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #38d9f0;outline-offset:3px}
+.c,.btn{transition:.2s}a.c:hover{transform:translateY(-3px)}.btn:hover{filter:brightness(1.15)}h1,h2,h3{overflow-wrap:anywhere}
+@media(max-width:600px){nav .w{gap:4px;padding-block:12px}nav .row{gap:6px 16px!important;font-size:14px}section{padding:44px 0}.c{padding:22px}.th{height:240px;padding:20px}.th:not(.big) .bf img{height:170px}.big .ph{width:46%}.big .ph:first-child,.big .ph:nth-child(4){display:none}.big .ph:nth-child(2){transform:none}.big .shot{width:44%}.big .shot:nth-child(n+3){display:none}.big .shot:nth-child(even){transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{border-top:1px solid #1f2532;background:#10141c;font-size:14px}
+</style></head><body>
+<a class="skip" href="#m">Үндсэн агуулга руу шилжих</a>
+<nav aria-label="Үндсэн цэс"><div class="w"><a href="#" class="logo"><i>АА</i><b>Анхбаярын Анар</b></a><span class="row" style="padding:0"><a href="#">Нүүр</a><a href="#about">Миний тухай</a><a href="#work">Төслүүд</a><a href="#contact">Холбоо барих</a></span></div></nav>
+<main class="w" id="m" tabindex="-1"></main>
+<footer><div class="w row"><span>© 2026 Анхбаярын Анар · Figma дээр дизайн хийж, кодоор амилуулсан.</span><span class="row" style="padding:0"><a href="mailto:anar945813@gmail.com">anar945813@gmail.com</a><a href="tel:+97699602816">+976 9960-2816</a><a href="https://github.com/axandeuce" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script>
+const L=s=>s.split('|'),
+head=(e,h,p='')=>`<p class="e">${e}</p><h2>${h}</h2>${p&&`<p>${p}</p>`}`,
+cards=a=>`<div class="g">${a.map(s=>{const[t,d]=L(s);return`<div class="c"><h3>${t}</h3><p>${d}</p></div>`}).join('')}</div>`,
+tags=s=>L(s).map(t=>`<span class="t">${t}</span>`).join(''),
+band=(h,p,b,u)=>`<section><div class="c band"><h2>${h}</h2><p>${p}</p><a class="btn" href="${u}">${b} →</a></div></section>`;
+const nav=a=>`<div class="bn">${['📅|UPCOMING','📋|RESULTS','💻|FIGHT PASS','📰|NEWS','🥊|ATHLETES'].map((s,i)=>{const[ic,t]=L(s);return`<span data-i="${ic}"${i==a?' class="on"':''}>${t}</span>`}).join('')}</div>`,
+ev=(t,tm)=>`<div class="ev"><div class="po"><b>MFCS</b></div><p class="et">${t}</p><p class="tm">${tm}</p></div>`,
+mtop=n=>`<div class="hd"><span>☰</span><span class="lg">MFCS</span><span class="lv">LIVE (${n})</span></div>`,
+PH={
+home:`<div class="ph" role="img" aria-label="MFCS — удахгүй болох тэмцээнүүдийн жагсаалт">${mtop(2)}<p class="dh">FRIDAY, OCTOBER 30TH</p>${ev('MFCS BJJ 13','6:00 AM · 10/30/26')}<p class="dh">SATURDAY, OCTOBER 31ST</p>${ev('MFCS FIGHT NIGHT PREVIEW','6:00 AM · 10/31/26')}${ev('ETERNAL MMA 111','8:00 PM · 10/31/26')}${nav(0)}</div>`,
+detail:`<div class="ph" role="img" aria-label="MFCS — тэмцээн эхлэх хүртэлх тоолуур"><p style="font-size:4.4cqw;font-weight:700">‹ Back</p><p class="lg" style="text-align:center;font-size:9cqw;margin-top:2cqw">MFCS</p><p style="text-align:center;font-size:4.4cqw;font-weight:600">MFCS NIGHT: DULGUUN VS TUGULDUR</p><div class="ev" style="margin-top:4cqw"><div class="po" style="height:42cqw;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1.5cqw"><b>MFCS</b><span class="bdg">PPV / LIVE EVENT</span><span style="font-size:4cqw;position:relative">Steppe Arena, Ulaanbaatar</span></div></div><p style="text-align:center;font-size:4cqw;color:#8a8a8a;font-weight:700;margin-top:3cqw">EVENT STARTS IN</p><div class="cd" data-cd="864000"><span><b>10</b>DAYS</span><span><b>00</b>HOURS</span><span><b>00</b>MIN</span><span><b>00</b>SEC</span></div><p class="rm">🔔 Сануулга тавих</p>${nav(0)}</div>`,
+results:`<div class="ph" role="img" aria-label="MFCS — өнгөрсөн тэмцээний үр дүн">${mtop(1)}<p class="dh">PAST EVENTS</p>${ev('MFCS 333','FIGHTCARD · MAIN CARD')}<p class="dh">FIGHTCARD</p><div class="ft"><span>DULGUUN</span><i>WINNER</i></div><div class="ft"><span>TEMUULEN</span><i>WINNER</i></div><div class="ft"><span>BAATAR</span><i>WINNER</i></div>${nav(1)}</div>`,
+splash:`<div class="ph" role="img" aria-label="MFCS — эхлэлийн дэлгэц"><div class="sp"><span class="lg">MFCS</span><small>MONGOLIAN FIGHTING<br>CHAMPIONSHIP STATUS</small></div></div>`};
+const LM={onb:'Onboarding — гол санааг нэг өгүүлбэрээр',home:'Нүүр — нийт үлдэгдэл, сарын төсөв, сүүлийн гүйлгээ',add:'Зардал нэмэх — том тоон товчлуур, нэг гараар',tx:'Гүйлгээ — өдрөөр бүлэглэж, ангиллаар шүүнэ',budgets:'Төсөв — ангилал бүрийн хувь, хэтрэхэд өнгөөр анхааруулна',goals:'Зорилго — хадгаламжийн явц, дуртай зорилгоо тэмдэглэнэ',reports:'Тайлан — сарын зарлага, ангиллын харьцаа',success:'Амжилттай — хадгалсныг баталгаажуулж, дараагийн алхмыг санал болгоно'};
+const P=[
+{id:'zaalt',k:'ui web',n:'Заалт — AI хуулийн зөвлөгөөний платформ',a:'#2d5bd252',z:'#38d9f02e',img:'img/zaalt-home.webp',alt:'Заалт платформын нүүр хуудас',
+d:'Иргэд ба жижиг бизнест зориулсан вэб платформ: Монгол Улсын хуулийн утгачилсан хайлт, хувь хүний нөхцөлд тохирсон AI тайлбар, гэрээний загвар, эрсдэлийн анхааруулга. Хариулт бүр эх сурвалжаар нотлогдоно.',
+r:'Судалгаанаас эхлэн дизайн систем, 100+ дэлгэц, удирдлагын панель, ажилладаг прототайп хүртэл Figma дээр гүйцэтгэсэн багийн төсөл',t:'Figma|Design System|UX Research|AI UX',
+m:'Миний үүрэг: UI/UX дизайн|Хэрэгсэл: Figma, FigJam, AI Tools|Төрөл: Вэб платформ + Admin|Төлөв: Багийн төсөл · Төслийн хамгаалалт I',
+q:'Иргэд хууль зүйн мэдээллээс өөрт хамаатай заалтаа олж чаддаггүй, ерөнхий AI-д асуухад байхгүй заалт зохиож хариулдаг. Судалгаанд оролцогчдын 48% нь «аль заалт надад хамаатай» гэдгийг олж чаддаггүй, 30% нь AI зохиомол заалт хэлсэн гэжээ.',
+s:'Хайлт биш, ТАЙЛБАРыг төвд нь тавьсан. Хариулт бүрт хуулийн нэр, зүйл, заалт, батлагдсан огноо бүхий нотолгооны карт, итгэлийн түвшин болон «Яагаад?» тайлбар харагдана. Эх сурвалж олдохгүй эсвэл итгэл бага үед таамаглахгүй, хуульч руу шилжүүлнэ.',
+stats:['184|Design variable · 7 collection','49|Component set · 243 variant · 87 icon','34 × 3|Дэлгэц · 1440 / 768 / 390','18 + 4|Удирдлагын панелийн дэлгэц','1,530+|Smart Animate холбоос'],
+find:['48%|«Аль заалт надад хамаатай» гэдгийг олж чаддаггүй|Цэсний төвд хайлт биш AI тайлбарыг тавьсан','10/10|Хэн ч AI-д шууд итгэхгүй, заалтыг тодорхой заахыг шаардсан|Хариулт бүрт салшгүй нотолгооны карт, текст доторх ишлэл','30%|Ерөнхий AI байхгүй заалт зохиосон|«Олдсонгүй» гэсэн шударга төлөв — заалт зохиохгүй, итгэл бага үед хуульч руу','61%|Автоматаар нууцалбал бодит мэдээллээ оруулна|Илгээхээс өмнө нэр, дүнг [НЭР] [ДҮН] болгон нууцлах панел ба зөвшөөрөл','62%|Төрийн, банкны сайт шиг албан ёсны дизайныг илүүд үзнэ|Navy өнгө + serif гарчиг, дарамтгүй цэвэрхэн харагдац'],
+fnote:'10 ярилцлага, 44 хүний тоон судалгаа, 6 өрсөлдөгчийн шинжилгээний олдвор бүр тодорхой дизайны шийдвэр болсон.',
+gal:[['img/zaalt-answer.webp','AI тайлбар — нотолгоотой хариулт, итгэлийн түвшин, эх сурвалжийн картууд'],['img/zaalt-chat.webp','AI туслах (чат) — хариулт бүр ишлэлтэй, эх сурвалжгүй үед таамаглахгүй'],['img/zaalt-admin.webp','Удирдлагын панель — асуулт, AI итгэл, хуульч руу шилжүүлсэн хувь'],['img/zaalt-mobile.webp','Гар утасны хувилбар (390) — доод цэс, хэсэгчилсэн урт текст','tall']],
+p:['01 Судалгаа|10 ярилцлага, 44 хүний тоон судалгаа, 6 өрсөлдөгчийн шинжилгээ хийж, олдвор бүрийг дизайны шийдвэрт холбосон.','02 IA ба user flow|SRS ба MVP шаардлагаас (F-01…F-10) мэдээллийн бүтэц, 8 үндсэн урсгалыг FigJam дээр зурсан.','03 Дизайн систем|184 variable (Light/Dark, Desktop/Tablet/Mobile горим), 49 component set, бүх төлөв — Default, Hover, Focus, Error, Disabled. WCAG 2.1 AA contrast.','04 Дэлгэц ба прототайп|34 дэлгэц × 3 breakpoint, loading/empty/error/offline төлөвүүд, 18+4 admin дэлгэц, ~1,530 Smart Animate холбоостой прототайп.'],
+o:['Нотолгоотой AI|Хариулт бүр хуулийн заалт, огноо, итгэлийн түвшинтэй — зохиомол хариулт гаргахгүй.','Хүний хяналт|AI хариултыг хянах, засах, хүчингүй болгох, аудит лог бүхий удирдлагын панель.','Бүрэн систем|Нэг дизайн системээр вэб (3 breakpoint) ба admin бүрэн угсрагдсан.']},
+{id:'loomi',k:'ui mobile',n:'Loomi — Хувийн санхүү, төсвийн апп',a:'#ff4d1a40',z:'#7c5cff30',shots:['home','budgets'],shots2:['onb','home','add','budgets'],
+d:'Сарын зардлаа ангиллаар хянаж, төсөв барьж, хадгаламжийн зорилгодоо хүрэхэд туслах гар утасны апп. 20 дэлгэц, Dark/Light горимтой дизайн систем, micro-interaction бүхий интерактив прототайп.',
+r:'Сэдэв, user flow-оос эхлэн дизайн систем, 20 дэлгэц, micro-interaction, интерактив прототайпыг бие даан гүйцэтгэсэн',t:'Figma|Design System|Prototyping|Micro-interaction',
+m:'Миний үүрэг: UI/UX дизайн (бие даан)|Хэрэгсэл: Figma, Smart Animate|Төрөл: Mobile app · 390 × 844|Төлөв: UIX213 Интеракшн дизайн — семинарын ажил',
+q:'Хэрэглэгчид сарын зардлаа хаана зарцуулснаа хянахад хэцүү, төсөв барьж чаддаггүй. Зорилтот хэрэглэгч нь 18–35 насны, тогтмол орлоготой, зардлаа хянаж хадгаламж үүсгэхийг хүсдэг хүмүүс.',
+s:'Зардлыг ангиллаар автоматаар хувааж, сарын төсөв ба хадгаламжийн зорилготой холбосон. Хамгийн их давтагддаг үйлдэл болох зардал нэмэхийг дүн → ангилал → шалгах гэсэн 3 алхамд багтааж, дэлгэц бүрээс хөвөгч (+) товчоор нэг товшилтоор эхлүүлдэг болгосон.',
+stats:['20|Дэлгэц · iPhone 390 × 844','182|Design variable · 6 collection','29|Component set · 211 component','44|Icon · 19 text style','400+|Прототайпын шилжилт'],
+ph:['onb','home','add','tx','budgets','goals','reports','success'],
+p:['01 Сэдэв ба user flow|Асуудал, зорилтот хэрэглэгч, үндсэн боломжуудыг тодорхойлж, зардал бүртгэх → төсөв ба зорилго хянах гол урсгалыг зурсан.','02 Micro-interaction ба motion|Alert, toast, хадгалах товч, од тэмдэглэгээ зэрэг жижиг харилцан үйлчлэл, sidebar ба жагсаалтын шилжилтийн motion-ийг тодорхойлсон.','03 Дизайн систем|Primitive → semantic өнгө (Dark/Light), зай, радиус, хэмжээ, типографийн 182 variable; Button, Chip, Progress ring, Keypad, Tab bar зэрэг 29 component set.','04 Интерактив прототайп|20 дэлгэцийг 400+ шилжилтээр холбож, Figma Present дотор бүх урсгалыг бодитоор турших боломжтой болгосон.'],
+o:['3 алхамт бүртгэл|Дүн → ангилал → шалгах. Дэлгэц бүрээс (+) товчоор шууд эхэлнэ.','Төсөв ба зорилго нэг дор|Ангилал бүрийн хэрэглээг хувиар, хэтрэх дөхсөнийг өнгөөр анхааруулна.','Бүрэн систем|Dark/Light горимтой токен, 29 component set-ээр бүх дэлгэц угсрагдсан.']},
+{id:'mfcs',k:'mobile',n:'MFCS — Тулааны тэмцээний Android апп',a:'#e1060047',z:'#7c5cff33',phones:['home','detail'],phones2:['splash','home','detail','results'],
+d:'Mongolian Fighting Championship Status — тулааны тэмцээний хуваарь, тэмцээн эхлэх хүртэлх тоолуур, үр дүн, шууд дамжуулалтыг нэг дор харуулах Android аппликейшны демо хувилбар.',
+r:'Интерфэйс дизайн болон Kotlin, Jetpack Compose дээр бүх дэлгэцийг бие даан хөгжүүлсэн',t:'Kotlin|Jetpack Compose|Android Studio|Mobile',
+m:'Миний үүрэг: Дизайн + Хөгжүүлэлт|Хэрэгсэл: Kotlin, Jetpack Compose, Material 3|Төрөл: Mobile app (demo)|Платформ: Android 7.0+',
+link:['https://github.com/axandeuce/MFCS-Kotlin-app-','GitHub дээр кодыг үзэх'],
+q:'Тулааны тэмцээн сонирхогчид хуваарь, тулааны жагсаалт, үр дүн, дамжуулалтыг олон сайт, сошиал хуудаснаас тус тусад нь хайдаг. Ямар тэмцээн хэзээ эхлэхийг нэг дороос хурдан харах боломж дутмаг.',
+s:'Хар дэвсгэр, улаан өргөлттэй, тод зурагт картуудаар тэмцээнүүдийг өдрөөр бүлэглэн харуулж, дэлгэрэнгүй дээр секунд тутам шинэчлэгдэх тоолуур, сануулга тавих товч нэмсэн. 5 табтай доод цэсээр гол хэсгүүд рүү нэг товшилтоор шилжинэ.',
+note:'Дээрх дэлгэцүүд нь аппын бодит бүтэц, кодын дагуу зурсан дүрслэл. Тоолуур нь энэ хуудсан дээр ч бодитоор ажиллаж байна.',
+p:['01 Бүтэц ба урсгал|Эхлэлийн дэлгэц → Удахгүй болох → Дэлгэрэнгүй, Үр дүн → Тулааны жагсаалт, Шууд дамжуулалт гэсэн урсгалыг тодорхойлсон.','02 Харагдах байдал|Спортын дамжуулалтын апп-уудаас санаа авч хар, улаан өнгө, том зурагт карт, тод гарчгийг сонгосон.','03 Jetpack Compose хөгжүүлэлт|Бүх дэлгэцийг Compose дээр бичиж, LazyColumn-оор жагсаалт, state-д суурилсан навигаци хийсэн.','04 Тоолуур ба харилцан үйлчлэл|Coroutine ашиглан секунд тутам буурах тоолуур, сануулга асаах/унтраах төлөв нэмсэн.'],
+o:['Ажилладаг демо|Android Studio дээр эмулятор болон төхөөрөмж дээр ажиллуулж туршсан.','7 дэлгэц|Эхлэл, удахгүй болох, дэлгэрэнгүй, үр дүн, тулааны жагсаалт, шууд дамжуулалт ба 3 табын суурь.','Дизайнаас код хүртэл|Нэг хүн дизайн, хөгжүүлэлтийг хоёуланг нь гүйцэтгэсэн.']}];
+const O=[
+{k:'ui web',n:'E-Commerce responsive вэбсайт',d:'Гар утас болон компьютер аль ч дэлгэц дээр саадгүй ажиллах, худалдан авалтын процессыг хялбарчилсан онлайн дэлгүүрийн дизайн.',r:'Responsive бүтэц, бүтээгдэхүүн хайх ба төлбөр тооцооны UX сайжруулалт',t:'Figma|Photoshop|Responsive'},
+{k:'mobile',n:'Спортын идэвх хянах апп',d:'Хэрэглэгчийн дасгал хөдөлгөөн, спортын идэвхийг хянах зориулалттай Android аппликейшны туршилтын хувилбар.',r:'Интерфэйс дизайн болон үндсэн логик кодыг бие даан хөгжүүлсэн',t:'Kotlin|Android Studio|Mobile'}];
+const N=P.length,
+th=(x,big)=>`<div class="th${big?' big':''}" style="--a:${x.a};--z:${x.z}">${x.img?`<div class="bf"><img src="${x.img}" alt="${x.alt}" loading="lazy" width="1440" height="1000"></div>`:x.shots?(big?x.shots2:x.shots).map(k=>`<img class="shot" src="img/loomi-${k}.webp" alt="Loomi — ${LM[k]}" loading="lazy" width="390" height="844">`).join(''):(big?x.phones2:x.phones).map(k=>PH[k]).join('')}</div>`,
+list=(f='')=>P.map((x,i)=>f&&!x.k.includes(f)?'':`<a class="c pr" href="#${x.id}">${th(x)}<div><p class="e">0${i+1}</p><h3>${x.n}</h3><p>${x.d}</p><p>Миний үүрэг — ${x.r}</p>${tags(x.t)}<p><b>Case study үзэх →</b></p></div></a>`).join(''),
+others=(f='')=>{const a=O.filter(x=>!f||x.k.includes(f));return a.length?`<section style="padding-bottom:0">${head('Бусад','Бусад төслүүд','Сургалтын хүрээнд хийсэн жижиг төслүүд.')}<div class="oth">${a.map(x=>`<div class="c"><h3>${x.n}</h3><p>${x.d}</p><p style="font-size:14px">Миний үүрэг — ${x.r}</p>${tags(x.t)}</div>`).join('')}</div></section>`:''};
+const V={
+'':()=>`<section class="g" style="margin:0;align-items:center"><div><p class="e">UI/UX Engineer · 3-р курсын оюутан</p><h1 style="font-size:clamp(40px,5.5vw,64px)">Анхбаярын Анар</h1><p style="font-size:18px">Хэрэглэгчийн сэтгэл зүй, гоо зүйн мэдрэмжийг орчин үеийн технологи, AI-тай хослуулан бодит бүтээгдэхүүн болгон хөгжүүлдэг.</p><p style="font:14px/1.6 'JetBrains Mono',monospace;color:#878fa5">Bridging the gap between thoughtful design and functional code — crafting intuitive, AI-enhanced digital experiences.</p><a class="btn" href="#work">Төслүүд үзэх →</a><a class="btn alt" href="#contact">Холбогдох</a></div><div class="c"><p class="e">Формул</p><div class="venn"><span>UX Designer</span><span>Developer</span></div><p style="text-align:center">UX Designer + Developer = UX Engineer</p></div></section>
+<div class="row" style="border-block:1px solid #1f2532;padding-block:32px">${[`0${N}|Case study`,'100+|Дизайн хийсэн дэлгэц','3-р курс|UI/UX Engineer, СЭЗИС','AI|Ажлын урсгалд нэвтрүүлсэн'].map(s=>{const[a,b]=L(s);return`<div><h3 style="color:#9c84ff;font-family:'JetBrains Mono',monospace;font-weight:500">${a}</h3>${b}</div>`}).join('')}</div>
+<section>${head('Юу хийдэг вэ','Дизайн ба кодын хоорондох гүүр','Би зөвхөн дэлгэц зурдаггүй — хэрэглэгчийн асуудлыг ойлгож, шийдлийг нь ажиллах бүтээгдэхүүн болгодог.')}${cards(['UI/UX дизайн|Судалгаа, user flow, wireframe-ээс эхлээд дизайн систем, responsive UI, интерактив прототайп хүртэл Figma дээр бүрэн боловсруулна.','Хөгжүүлэлт|Kotlin, Jetpack Compose болон фронтендийн суурь мэдлэгээр дизайнаа бодитоор ажиллуулна.','AI-д суурилсан урсгал|AI хэрэгслийг оновчтой ашиглан санаа гаргалт, гүйцэтгэлийн хурдыг нэмэгдүүлж, AI бүтээгдэхүүний UX-ийг итгэлтэй болгоно.'])}</section>
+<section style="padding-top:0">${head('Сонгосон төслүүд','Миний хийсэн ажлууд','Төсөл бүр асуудал, шийдэл, процесс, үр дүнгээрээ case study хэлбэрээр.')}${list()}</section>
+${band('Хамтдаа ажиллах уу?','Миний хийсэн ажлууд болон ур чадвар таны төсөл, багт хэрэг болохуйц санагдвал надтай чөлөөтэй холбогдоорой.','Надтай холбогдох','#contact')}`,
+about:()=>`<section class="g" style="margin:0;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))"><div><p class="e">Миний тухай</p><h1>Дизайн зурдаг хүн биш, ажилладаг бүтээгдэхүүн хийдэг хүн.</h1><p>Би UI/UX Engineer мэргэжлээр 3-р курст суралцаж буй оюутан бөгөөд дизайн гаргахаас гадна түүнийг кодоор бодит болгох чиглэлээр төвлөрч ажилладаг.</p><p>Миний хувьд сайн бүтээл зөвхөн нэг хүний үзэмжээр бус, олон талын хэрэглэгчийн ойлголт, мэдрэмжийг нэгтгэж, хүн бүрийн гоо зүйг хүндэтгэснээр бий болдог гэж итгэдэг.</p><p>Ажлын бус цагаараа спорт, дуу хөгжмөөр хичээллэж, сэтгэл зүйн тайван байдал, бүтээлч эрч хүчээ хадгалдаг.</p></div><div class="c"><div class="ini" aria-hidden="true">АА</div><dl><dt>Боловсрол</dt><dd>СЭЗИС · Инженер технологийн сургууль</dd><dd style="color:#aeb5c8">UI/UX инженер, 3-р курс</dd><dt>Одоогийн байдал</dt><dd>Төсөл, дадлага, багийн ажилд нээлттэй</dd><dt>Ажлын бус цагаар</dt><dd>Спорт, дуу хөгжим</dd></dl><a class="btn sm" href="#contact">Холбогдох →</a></div></section>
+<div class="c"><p class="e">Миний зарчим</p><h2>“Believe in yourself.”</h2><p>Өөртөө итгэж, хэрэглэгч бүрийн мэдрэмжийг хүндэтгэн шинийг эрэлхийлэх.</p></div>
+<section>${head('Ялгарах давуу тал','Намайг бусдаас ялгах гурван зүйл','Дизайн, хөгжүүлэлт, AI гурвыг нэг ажлын урсгалд нэгтгэснээр санаанаас бүтээгдэхүүн хүртэлх зам богиносдог.')}${cards(['Хэрэгслийн хослол|Хэрэглээний программ болон хөгжүүлэлтийн хэрэгслийг зэрэг ашиглаж, дизайнаас код хүртэл саадгүй шилжинэ.','AI-ийн оновчтой хэрэглээ|AI-г ажлын урсгалдаа зөв байрлуулж, чанарыг алдалгүйгээр хурдыг нэмэгдүүлнэ.','Шинэ санаа гаргалт|Асуудлыг өөр өнцгөөс харж, уламжлалт бус боловч хэрэгжих боломжтой шийдэл санал болгоно.'])}</section>
+${head('Ур чадвар ба хэрэгслүүд','Юугаар ажилладаг вэ')}<div class="g">${[['Design & Prototyping','Figma|Design System|Variables & Tokens|Prototyping|Micro-interaction|UX Research|Adobe Photoshop'],['Development','Kotlin|Jetpack Compose|Android Studio|HTML & CSS|VS Code|Git & GitHub'],['Workflow & Soft Skills','AI-Assisted Workflow|Шинэ санаа гаргалт|Багаар ажиллах|Эелдэг харилцаа|Хичээнгүй тууштай']].map(([h,t])=>`<div class="c"><h3>${h}</h3>${tags(t)}</div>`).join('')}</div>
+${band('Миний ажлуудыг үзэх үү?','Дизайн, хөгжүүлэлт, AI гурвыг хэрхэн нэг төсөлд нийлүүлснийг case study-гаас харна уу.','Төслүүдийг үзэх','#work')}`,
+work:()=>`<section>${head('Төслүүд','Сонгосон ажлууд','Төсөл бүрт миний яг ямар үүрэг гүйцэтгэсэн, ямар хэрэгсэл ашигласан, ямар шийдэлд хүрснийг тодорхой бичлээ.')}<div role="group" aria-label="Төрлөөр шүүх">${[`|Бүгд · ${N+O.length}`,'ui|UI/UX дизайн','web|Вэб','mobile|Mobile'].map(s=>{const[k,n]=L(s);return`<button class="btn alt sm" aria-pressed="${!k}" onclick="pick(this,'${k}')">${n}</button>`}).join('')}</div><div id="pl" aria-live="polite">${list()}${others()}</div></section>${band('Дараагийн төсөл тань миний анхны захиалгат ажил байж болох уу?','Шинэ зүйл сурах, багтай ажиллах бүрэн бэлэн байна. Товч бичээрэй — хурдан хариулна.','Надтай холбогдох','#contact')}`,
+contact:()=>`<section>${head('Холбоо барих','Хамтран ажиллахад бэлэн байна!','Шинэ төсөл, дадлага, багийн ажлын санал нээлттэй. Имэйлээр бичвэл хамгийн хурдан.')}<div class="g"><div><p>Имэйл<br><a href="mailto:anar945813@gmail.com"><b>anar945813@gmail.com</b></a></p><p>Утас<br><a href="tel:+97699602816"><b>+976 9960-2816</b></a></p><p>GitHub<br><a href="https://github.com/axandeuce" target="_blank" rel="noopener"><b>github.com/axandeuce</b></a></p></div><form class="c" onsubmit="send(event)"><h3>Зурвас үлдээх</h3><p style="font-size:14px">Илгээх дарахад таны имэйл програм бэлэн зурвастай нээгдэнэ.</p><input name="n" required placeholder="Таны нэр" aria-label="Таны нэр" autocomplete="name"><input name="e" type="email" required placeholder="Имэйл хаяг" aria-label="Имэйл хаяг" autocomplete="email"><textarea name="t" required rows="5" placeholder="Төслийнхөө талаар товч бичнэ үү…" aria-label="Зурвас"></textarea><button class="btn">Зурвас илгээх</button></form></div></section>`};
+P.forEach((x,i)=>{const nx=P[(i+1)%N];V[x.id]=()=>`<section><a href="#work">← Бүх төсөл рүү буцах</a><p class="e" style="margin-top:28px">Case study · 0${i+1}</p><h1>${x.n}</h1><p>${x.d}</p>${tags(x.t)}${x.link?`<br><a class="btn alt" href="${x.link[0]}" target="_blank" rel="noopener">${x.link[1]} ↗</a>`:''}</section>${th(x,1)}${x.note?`<p style="font-size:14px">${x.note}</p>`:''}<div class="row">${L(x.m).map(s=>`<b>${s}</b>`).join('')}</div>
+${x.stats?`<div class="sts">${x.stats.map(s=>{const[a,b]=L(s);return`<div><p class="st">${a}</p><p style="margin-top:4px;font-size:14px">${b}</p></div>`}).join('')}</div>`:''}
+<section class="g" style="margin:0"><div><p class="e">Асуудал</p><p>${x.q}</p></div><div><p class="e">Шийдэл</p><p>${x.s}</p></div></section>
+${x.find?`<section style="padding-top:0">${head('Судалгаа → Дизайн','Таамаглалд биш, өгөгдөлд суурилсан',x.fnote)}<div style="margin-top:32px">${x.find.map(s=>{const[a,b,c]=L(s);return`<div class="fd"><p class="st">${a}</p><div><p><b>${b}</b></p><p style="margin-top:6px">→ ${c}</p></div></div>`}).join('')}</div></section>`:''}
+${head('Процесс','Хэрхэн ажилласан бэ')}${cards(x.p).replace('"g"','"g two"')}
+${x.gal?`<section>${head('Дэлгэцүүд','Дизайны дэлгэрэнгүй')}<div class="gal">${x.gal.map(([s,c,t])=>t?`<figure class="tall"><div class="bf"><img src="${s}" alt="${c}" loading="lazy" width="390" height="1560"></div><figcaption>${c}</figcaption></figure>`:`<figure><div class="bf"><img src="${s}" alt="${c}" loading="lazy" width="1440" height="1200"></div><figcaption>${c}</figcaption></figure>`).join('')}</div></section>`:''}
+${x.ph?`<section>${head('Дэлгэцүүд','Гол урсгалын дэлгэцүүд','Зардал нэмэхээс эхлээд төсөв, зорилго, тайлан хүртэл.')}<div class="pg">${x.ph.map(k=>`<figure><img src="img/loomi-${k}.webp" alt="Loomi — ${LM[k]}" loading="lazy" width="390" height="844"><figcaption>${LM[k]}</figcaption></figure>`).join('')}</div></section>`:''}
+<section>${head('Үр дүн','Юу гарсан бэ')}${cards(x.o)}</section><a class="c" href="#${nx.id}"><p class="e">Дараагийн төсөл</p><h3>${nx.n} →</h3></a><section></section>`});
+function pick(b,k){pl.innerHTML=list(k)+others(k);b.parentNode.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b));tick()}
+function send(e){e.preventDefault();const f=e.target;location.href=`mailto:anar945813@gmail.com?subject=${encodeURIComponent('Portfolio: '+f.n.value)}&body=${encodeURIComponent(f.t.value+'\n\n'+f.n.value+' · '+f.e.value)}`}
+const T0=Date.now();function tick(){document.querySelectorAll('[data-cd]').forEach(el=>{let t=Math.max(0,el.dataset.cd-Math.floor((Date.now()-T0)/1000));const v=[t/86400|0,t%86400/3600|0,t%3600/60|0,t%60];el.querySelectorAll('b').forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'))})}
+setInterval(tick,1000);
+const OLD={p0:'zaalt',p1:'mfcs',p2:'work'};let first=1;
+function go(){let k=location.hash.slice(1);if(k==='m')return;if(OLD[k])k=OLD[k];if(!V[k])k='';const isP=P.some(x=>x.id===k);m.innerHTML=V[k]();document.querySelectorAll('nav .row a').forEach(a=>{if(a.getAttribute('href')==='#'+(isP?'work':k))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=k?(m.querySelector('h1,h2')?.textContent||'')+' — Анхбаярын Анар':'Анхбаярын Анар — UI/UX Engineer';tick();scrollTo(0,0);if(!first)m.focus({preventScroll:true});first=0}
+onhashchange=go;go();
+</script></body></html>
