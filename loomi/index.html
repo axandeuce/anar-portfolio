@@ -108,6 +108,8 @@ let S;try{S=JSON.parse(localStorage.getItem('loomi.v1'))}catch(e){}
 if(!S||S.v!==1)S=seed();
 const save=()=>{try{localStorage.setItem('loomi.v1',JSON.stringify(S))}catch(e){}};
 document.documentElement.dataset.theme=S.theme;
+{const q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark'){S.theme=q;document.documentElement.dataset.theme=q}}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||(e.data.theme!=='light'&&e.data.theme!=='dark'))return;S.theme=e.data.theme;document.documentElement.dataset.theme=S.theme;render()});
 const U={r:S.auth?'home':S.onb?'signin':'splash',ob:0,tab:'home',f:'all',q:'',add:null,sel:null,sheet:null,toast:null,err:''};
 const thisMonth=()=>S.tx.filter(x=>mkey(x.t)===CUR);
 const spent=k=>-thisMonth().filter(x=>x.c===k&&x.a<0).reduce((s,x)=>s+x.a,0);
