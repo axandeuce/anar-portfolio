@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Төмөр Тор: MMA тулаан</title>
 <meta name="description" content="Хөтөч дээр шууд тоглох 3D MMA тулааны тоглоом. Анхбаярын Анарын портфолио төсөл.">
-<meta property="og:title" content="Төмөр Тор: MMA тулаан"><meta property="og:image" content="https://anar-portfolio-omega.vercel.app/img/mma-fight.webp">
+<meta property="og:title" content="Төмөр Тор: MMA тулаан"><meta property="og:image" content="https://anar-portfoliov2.vercel.app/img/mma-fight.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -47,6 +47,10 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
 header h1{font-family:"Oswald","Arial Narrow",Impact,sans-serif;font-weight:700;font-size:1.6rem;margin:0;letter-spacing:.02em}
 .hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .home{color:inherit;text-decoration:none;padding:0 .2em}
+/* embedded in the portfolio page: just the stage and its buttons */
+.embed,.embed body{height:100%;overflow:hidden;background:#07090e}.embed .wrap{height:100%;max-width:none;padding:0;display:flex;flex-direction:column}
+.embed h1,.embed .help,.embed .credit{display:none}.embed header{order:2;justify-content:center;margin:0;padding:6px;flex:none}.embed header button{color:#c9d0da;border-color:#333a4b;font-size:.78rem;padding:4px 10px}
+.embed .stage:not(:fullscreen):not(.full){flex:1 1 0;min-height:0;aspect-ratio:auto;border-radius:0}
 header button{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--ink);
   padding:5px 12px;border-radius:4px;cursor:pointer}
 .stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;
@@ -106,6 +110,7 @@ button:focus-visible{outline:3px solid #e2b13c;outline-offset:2px}
 .pads button{height:46px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
   font-family:"Oswald","Arial Narrow",sans-serif;font-size:.8rem;line-height:1.1;touch-action:none}
 .pads button.on{background:var(--key);color:var(--keyink)}
+@media(max-width:560px){.pads{gap:8px}.pads>*{min-width:0}.pads .l,.pads .r{grid-template-columns:repeat(3,minmax(0,1fr))}.pads button{min-width:0;padding-inline:2px;font-size:.68rem;overflow-wrap:anywhere}}
 @media (pointer:coarse){.pads{display:flex}}
 .help{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .help section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
@@ -119,6 +124,7 @@ kbd{font-family:"Oswald","Arial Narrow",sans-serif;font-size:.8rem;min-width:2.1
 </style>
 </head>
 <body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 <div class="wrap">
   <header>
     <h1><a class="home" href="/#mma" aria-label="Портфолио руу буцах">←</a> Төмөр Тор</h1>
