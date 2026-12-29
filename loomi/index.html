@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loomi — Хувийн санхүүгийн апп</title>
+<meta name="description" content="Loomi — зардлаа ангиллаар хянаж, төсөв барьж, хадгаламжийн зорилгодоо хүрэх апп. Анхбаярын Анарын дизайн.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%23fc4310%27/><circle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.5%27/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--sf:#161616;--sf2:#1a1a1a;--hv:#262626;--tr:#2a2a2a;--tx:#fff;--t2:#b3b3b3;--t3:#6e6e6e;--br:#fc4310;--brh:#d9330a;--brs:#2a1710;--ok:#22c55e;--oks:#16281c;--er:#ef4444;--ers:#2a1414;--wa:#f59e0b;--line:#262626;--sh:0 10px 30px -10px #000c}
+[data-theme=light]{--bg:#f7f7f7;--sf:#fff;--sf2:#fff;--hv:#ededed;--tr:#e5e5e5;--tx:#0d0d0d;--t2:#4a4a4a;--t3:#8a8a8a;--brs:#fff1ec;--oks:#e7f8ee;--ers:#feecec;--line:#ededed;--sh:0 10px 30px -14px #0003}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{background:#050505;font:15px/1.4 Inter,system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}
+#app{position:relative;max-width:430px;height:100%;margin:0 auto;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){body{display:grid;place-items:center;padding:20px 0}#app{height:min(900px,calc(100vh - 40px));border-radius:36px;border:1px solid #222;box-shadow:0 30px 80px -20px #000}}
+body.embed{padding:0;display:block}body.embed #app{height:100%;max-width:none;border-radius:0;border:0;box-shadow:none}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 20px 110px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 8px;min-height:56px}
+.bar h1{font-size:18px;font-weight:700;flex:1;text-align:center}.bar .ib:last-child:empty{visibility:hidden}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sf);flex:none;font-size:18px}
+.ib svg,.ti svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--sf);border-radius:20px;padding:18px;margin-bottom:14px}
+.hero{background:linear-gradient(140deg,#fc4310,#a82607);color:#fff;border-radius:24px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#ffffff14}
+.lbl{font-size:13px;color:var(--t2)}.hero .lbl{color:#ffe0d5}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;background:#ffffff22}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.sec h2{font-size:17px;font-weight:700}.lnk{color:var(--br);font-weight:600;font-size:14px}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 0;width:100%;text-align:left}.tx+.tx{border-top:1px solid var(--line)}
+.em{width:44px;height:44px;border-radius:14px;background:var(--sf2);display:grid;place-items:center;font-size:21px;flex:none;border:1px solid var(--line)}
+.tx b{display:block;font-weight:600;font-size:15px}.tx small{color:var(--t3);font-size:12.5px}.tx .am{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--tx)}
+.prog{height:8px;border-radius:9px;background:var(--tr);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;border-radius:9px;background:var(--br);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.prog.ok i{background:var(--ok)}.prog.wa i{background:var(--wa)}.prog.er i{background:var(--er)}
+.btn{display:block;width:100%;background:var(--br);color:#fff;border-radius:16px;padding:16px;font-weight:700;font-size:16px;text-align:center;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4}.btn.gh{background:var(--sf);color:var(--tx)}.btn.dg{background:var(--er)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:4px -20px 10px;padding:0 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:99px;padding:8px 16px;background:var(--sf);font-weight:600;font-size:14px;color:var(--t2);border:1px solid var(--line)}.chip.on{background:var(--br);color:#fff;border-color:var(--br)}
+.seg{display:flex;background:var(--sf);border-radius:14px;padding:4px;margin:0 auto;width:fit-content}.seg button{padding:8px 20px;border-radius:10px;font-weight:600;color:var(--t2)}.seg .on{background:var(--br);color:#fff}
+.amt{font-size:46px;font-weight:800;text-align:center;letter-spacing:-.02em;margin:28px 0 6px;font-variant-numeric:tabular-nums;min-height:56px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.kp button{background:var(--sf);border-radius:16px;height:58px;font-size:22px;font-weight:600}.kp button:active{background:var(--hv)}
+.qa{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.qa button{border:1px solid var(--line);background:var(--sf);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--t2)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-top:16px}.cat{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--t2);font-weight:500}
+.cat .em{width:60px;height:60px;border-radius:18px;font-size:26px}.cat.on .em{border:2px solid var(--br);background:var(--brs)}.cat.on{color:var(--tx)}
+.kv{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.kv span:first-child{color:var(--t2)}.kv span:last-child{font-weight:600}
+.inp{width:100%;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:8px;outline:none}.inp:focus{border-color:var(--br)}
+.note{background:var(--brs);color:var(--tx);border-radius:14px;padding:12px 14px;font-size:13.5px;margin:16px 0;display:flex;gap:10px}.note.er{background:var(--ers)}.note.ok{background:var(--oks)}
+.tabs{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--line);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.ti{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--t3);padding:4px 0}.ti.on{color:var(--br)}
+.fab{position:absolute;right:20px;bottom:86px;width:58px;height:58px;border-radius:50%;background:var(--br);color:#fff;font-size:30px;font-weight:400;box-shadow:0 10px 30px -6px #fc4310aa;z-index:6;display:grid;place-items:center;transition:transform .2s}.fab:active{transform:scale(.92)}
+.ov{position:absolute;inset:0;background:#0009;z-index:20;display:flex;align-items:flex-end;animation:fd .2s}
+.sh{background:var(--bg);width:100%;border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sh:before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--tr);margin:0 auto 14px}.sh h3{font-size:19px;margin-bottom:4px}
+.dlg{margin:auto 28px;background:var(--sf);border-radius:22px;padding:22px;width:100%;animation:pop .2s}.ov.c{align-items:center}
+@keyframes up{from{transform:translateY(100%)}}@keyframes fd{from{opacity:0}}@keyframes pop{from{transform:scale(.9);opacity:0}}
+.toast{position:absolute;left:20px;right:20px;top:14px;z-index:30;background:var(--ok);color:#04130a;border-radius:16px;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center;animation:tin .3s cubic-bezier(.2,.8,.2,1)}.toast.er{background:var(--er);color:#fff}
+@keyframes tin{from{transform:translateY(-120%)}}
+.empty{text-align:center;padding:50px 20px;color:var(--t2)}.empty .em{margin:0 auto 14px;width:64px;height:64px;font-size:28px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:160px;margin-top:18px}.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px;color:var(--t3)}
+.bars i{width:100%;border-radius:10px 10px 4px 4px;background:var(--tr);transition:height .6s}.bars .on i{background:var(--br)}.bars .on{color:var(--tx);font-weight:700}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--br) calc(var(--p)*1%),var(--tr) 0);display:grid;place-items:center;margin:8px auto}.ring div{width:96px;height:96px;border-radius:50%;background:var(--sf);display:grid;place-items:center;text-align:center;font-size:22px;font-weight:800}.ring small{display:block;font-size:11px;color:var(--t3);font-weight:500}
+.splash{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#2a1710,#0d0d0d 65%);color:#fff;z-index:40}
+.logo{width:84px;height:84px;border-radius:26px;background:var(--br);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 20px 60px -10px #fc4310}.logo i{width:38px;height:38px;border-radius:50%;border:7px solid #fff}
+.ob{flex:1;display:flex;flex-direction:column;padding:30px 24px 30px}.ob .art{flex:1;display:grid;place-items:center}.ob h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}.ob p{color:var(--t2);font-size:15.5px;line-height:1.55}
+.dots{display:flex;gap:6px;margin:24px 0}.dots i{width:8px;height:8px;border-radius:9px;background:var(--tr);transition:width .3s}.dots .on{width:26px;background:var(--br)}
+.sw{width:50px;height:30px;border-radius:30px;background:var(--tr);position:relative;transition:background .2s;flex:none}.sw:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw.on{background:var(--br)}.sw.on:after{transform:translateX(20px)}
+.set{display:flex;align-items:center;gap:14px;padding:14px 0;width:100%;text-align:left}.set+.set{border-top:1px solid var(--line)}.set span{flex:1;font-weight:500}.set .em{flex:none}.set em{font-style:normal;color:var(--t3);font-size:14px}
+.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#fc4310,#f59e0b);display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;flex:none}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #fff5;border-top-color:#fff;animation:rt .7s linear infinite;display:inline-block;vertical-align:middle}@keyframes rt{to{transform:rotate(360deg)}}
+.succ{width:110px;height:110px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:60px auto 24px;animation:pop .4s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 18px #22c55e22,0 0 0 40px #22c55e0f}.succ svg{width:54px;stroke:#04130a;stroke-width:3.5;fill:none}
+.swd{position:relative;overflow:hidden}
+:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.demo{font-size:11px;color:var(--t3);text-align:center;margin-top:20px}
+</style></head><body>
+<div id="app" aria-live="polite"></div>
+<script>
+'use strict';
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+const $=s=>document.querySelector(s);
+const I={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',back:'<path d="M15 18l-6-6 6-6"/>',bell:'<path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',edit:'<path d="M4 20h4L20 8l-4-4L4 16v4z"/>',check:'<path d="M5 12l5 5 9-10"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const EXP=[['food','🍜','Хоол'],['taxi','🚕','Тээвэр'],['shop','🛍️','Дэлгүүр'],['home','🏠','Орон сууц'],['fun','🎮','Зугаа цэнгэл'],['med','💊','Эрүүл мэнд'],['edu','📚','Боловсрол'],['oth','📦','Бусад']];
+const INC=[['sal','💰','Цалин'],['side','💼','Нэмэлт орлого'],['gift','🎁','Бэлэг'],['oinc','📦','Бусад орлого']];
+const CAT=Object.fromEntries([...EXP,...INC,['save','🏦','Хадгаламж']].map(([k,e,n])=>[k,{e,n}]));
+const fmt=n=>'₮'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const sht=n=>{n=Math.abs(n);return n>=1e6?'₮'+(+(n/1e6).toFixed(2))+'сая':n>=1e3?'₮'+Math.round(n/1e3)+'мян':'₮'+n};
+const day=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
+const TODAY=day(Date.now());
+const ago=n=>{const d=new Date(TODAY);d.setDate(d.getDate()-n);return d};
+const at=(n,h,m)=>{const d=ago(n);d.setHours(h,m);return d.getTime()};
+const mkey=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()};
+const CUR=mkey(Date.now());
+const two=n=>String(n).padStart(2,'0');
+const dlabel=t=>{const d=day(t);if(d===TODAY)return'Өнөөдөр';if(d===TODAY-864e5)return'Өчигдөр';const x=new Date(t);return two(x.getMonth()+1)+'-'+two(x.getDate())};
+const tlabel=t=>{const x=new Date(t);return two(x.getHours())+':'+two(x.getMinutes())};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function seed(){let id=1;const t=(c,n,a,d,h,m,note='')=>({id:id++,c,n,a,t:at(d,h,m),note});
+ return{v:1,user:{name:'Анар',email:'anar@ufe.edu.mn'},start:665000,theme:'dark',auth:false,onb:false,
+ tx:[t('food','Өдрийн хоол',-12000,0,13,24,'Хамт олонтойгоо үдийн хоол'),t('taxi','Такси',-5500,0,9,10),t('shop','Дэлгүүр',-45000,1,18,40),t('food','Кофе',-8000,1,10,15),t('sal','Цалин',2400000,2,12,0),t('med','Эм',-23000,2,16,20),t('food','Оройн хоол',-28000,3,20,5),t('food','Хүнсний дэлгүүр',-64000,4,17,30),t('home','Түрээс',-650000,5,10,0),t('shop','Хувцас',-405000,6,15,10),t('fun','Кино',-60000,7,19,30),t('taxi','Автобусны карт',-74500,8,8,20),t('food','Хүнс',-308000,9,18,0),t('edu','Ном',-42000,10,14,0),t('save','Аялал — Япон',-100000,2,12,30)],
+ budget:{food:600000,taxi:200000,shop:500000,fun:200000,home:700000,med:100000},
+ goals:[{id:1,e:'🗾',n:'Аялал — Япон',t:1200000,s:480000,log:[[at(2,12,30),100000],[at(16,12,0),150000],[at(30,12,0),200000]]},{id:2,e:'🛡️',n:'Онцгой нөөц',t:2000000,s:1500000,log:[[at(10,9,0),300000]]},{id:3,e:'📱',n:'Шинэ утас',t:1200000,s:600000,log:[[at(20,9,0),200000]]}],
+ hist:[1080000,1320000,1210000,1290000,1250000]};}
+let S;try{S=JSON.parse(localStorage.getItem('loomi.v1'))}catch(e){}
+if(!S||S.v!==1)S=seed();
+const save=()=>{try{localStorage.setItem('loomi.v1',JSON.stringify(S))}catch(e){}};
+document.documentElement.dataset.theme=S.theme;
+const U={r:S.auth?'home':S.onb?'signin':'splash',ob:0,tab:'home',f:'all',q:'',add:null,sel:null,sheet:null,toast:null,err:''};
+const thisMonth=()=>S.tx.filter(x=>mkey(x.t)===CUR);
+const spent=k=>-thisMonth().filter(x=>x.c===k&&x.a<0).reduce((s,x)=>s+x.a,0);
+const totals=()=>{const m=thisMonth();return{inc:m.filter(x=>x.a>0).reduce((s,x)=>s+x.a,0),exp:-m.filter(x=>x.a<0&&x.c!=='save').reduce((s,x)=>s+x.a,0)}};
+const balance=()=>S.start+S.tx.reduce((s,x)=>s+x.a,0);
+const budTotal=()=>Object.values(S.budget).reduce((a,b)=>a+b,0);
+const lvl=p=>p>=90?'er':p>=70?'wa':'ok';
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+function txRow(x){const c=CAT[x.c];return`<button class="tx" data-a="tx" data-id="${x.id}"><span class="em">${c.e}</span><span><b>${esc(x.n)}</b><small>${dlabel(x.t)} · ${tlabel(x.t)}</small></span><span class="am ${x.a>0?'pos':'neg'}">${x.a>0?'+':'-'}${fmt(x.a)}</span></button>`}
+function tabs(){return`<button class="fab" data-a="add" aria-label="Гүйлгээ нэмэх">+</button><nav class="tabs">${[['home','home','Нүүр'],['txs','list','Гүйлгээ'],['bud','wallet','Төсөв'],['goals','target','Зорилго'],['me','user','Профайл']].map(([k,i,n])=>`<button class="ti ${U.tab===k?'on':''}" data-a="tab" data-k="${k}" aria-current="${U.tab===k?'page':'false'}">${ic(i)}${n}</button>`).join('')}</nav>`}
+function bar(t,back,right=''){return`<div class="bar">${back?`<button class="ib" data-a="${back}" aria-label="Буцах">${ic('back')}</button>`:'<span class="ib" style="visibility:hidden"></span>'}<h1>${t}</h1>${right||'<span class="ib" style="visibility:hidden"></span>'}</div>`}
+const V={};
+V.splash=()=>`<div class="splash"><div class="logo"><i></i></div><div style="font-size:34px;font-weight:800;letter-spacing:-.03em">Loomi</div><p style="color:#b3b3b3;margin-top:6px">Мөнгөө ухаалгаар удирд</p></div>`;
+V.onb=()=>{const P=[['Зардлаа хялбар хяна','Гүйлгээ бүрээ секундын дотор бүртгэж, хаана хэдийг зарцуулснаа ангиллаар нь шууд хар.',`<div class="bars" style="width:220px;height:200px">${[40,62,48,75,55,100].map((h,i)=>`<div class="${i==5?'on':''}"><i style="height:${h}%"></i></div>`).join('')}</div>`],['Төсвөө барь','Сар бүрийн төсвөө ангиллаар тавьж, хэтрэхээс өмнө Loomi чамайг сэрэмжлүүлнэ.',`<div class="ring" style="--p:70;width:200px;height:200px"><div style="width:160px;height:160px;font-size:40px">70%<small>ашиглалаа</small></div></div>`],['Зорилгоо биелүүл','Хадгаламжийн зорилго дэвшүүлж, ахицаа хөдөлгөөнтэйгээр хараарай.',`<div style="width:100%">${[['🗾','Аялал — Япон',450000,1200000],['🛡️','Онцгой нөөц',1500000,2000000]].map(([e,n,s,t])=>`<div class="card"><div class="row"><span class="em">${e}</span><div style="flex:1"><b>${n}</b><div class="lbl">${fmt(s)} / ${t.toLocaleString('en-US')}</div></div></div><div class="prog"><i style="width:${pct(s,t)}%"></i></div></div>`).join('')}</div>`]][U.ob];
+ return`<div class="ob"><div style="text-align:right"><button class="lnk" data-a="obskip" style="color:var(--t3)">Алгасах</button></div><div class="art">${P[2]}</div><h2>${P[0]}</h2><p>${P[1]}</p><div class="dots">${[0,1,2].map(i=>`<i class="${i===U.ob?'on':''}"></i>`).join('')}</div><button class="btn" data-a="obnext">${U.ob<2?'Үргэлжлүүлэх':'Эхлэх'}</button></div>`};
+V.signin=()=>`<div class="scr" style="padding-bottom:30px"><div style="height:40px"></div><div class="logo" style="width:60px;height:60px;border-radius:18px;margin:0 0 22px"><i style="width:26px;height:26px;border-width:5px"></i></div><h2 style="font-size:28px;font-weight:800;letter-spacing:-.02em">Тавтай морил</h2><p class="lbl" style="margin:6px 0 26px;font-size:15px">Үргэлжлүүлэхийн тулд нэвтэрнэ үү</p>
+<form data-f="signin" novalidate><label class="lbl">Имэйл<input class="inp" name="em" type="email" value="${esc(S.user.email)}" autocomplete="email" required></label><div style="height:14px"></div><label class="lbl">Нууц үг<input class="inp" name="pw" type="password" placeholder="Дор хаяж 4 тэмдэгт" autocomplete="current-password"></label>
+${U.err?`<div class="note er" role="alert">⚠️ ${U.err}</div>`:'<div style="height:22px"></div>'}<button class="btn">Нэвтрэх</button></form>
+<p class="demo">Демо: дурын имэйл, 4+ тэмдэгттэй нууц үгээр нэвтэрнэ. Өгөгдөл зөвхөн таны хөтөчид хадгалагдана.</p></div>`;
+V.home=()=>{const T=totals(),B=budTotal(),bp=pct(T.exp,B);const unread=alerts().length;
+ return`<div class="bar"><div><div class="lbl">Сайн уу,</div><div style="font-size:20px;font-weight:700">${esc(S.user.name)} 👋</div></div><button class="ib" data-a="notif" aria-label="Мэдэгдэл" style="position:relative">${ic('bell')}${unread?`<i style="position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--br)"></i>`:''}</button></div>
+<div class="scr"><div class="hero"><div class="lbl">Нийт үлдэгдэл</div><div class="big">${balance()<0?'-':''}${fmt(balance())}</div><div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill">↗ Орлого ${sht(T.inc)}</span><span class="pill">↘ Зарлага ${sht(T.exp)}</span></div></div>
+<button class="card" data-a="tab" data-k="bud" style="width:100%;text-align:left;display:block"><div class="row sp"><span class="lbl">Энэ сарын төсөв</span><b>${sht(T.exp)} / ${sht(B)}</b></div><div class="prog ${lvl(bp)}"><i style="width:${bp}%"></i></div></button>
+<div class="sec"><h2>Сүүлийн гүйлгээ</h2><button class="lnk" data-a="tab" data-k="txs">Бүгд</button></div><div class="card" style="padding:6px 16px">${sorted().slice(0,5).map(txRow).join('')||'<p class="empty">Гүйлгээ алга</p>'}</div></div>${tabs()}`};
+const sorted=()=>[...S.tx].sort((a,b)=>b.t-a.t);
+V.txs=()=>{const F=[['all','Бүгд'],['food','Хоол'],['taxi','Тээвэр'],['shop','Дэлгүүр'],['inc','Орлого'],['save','Хадгаламж']];const q=U.q.trim().toLowerCase();
+ let L=sorted().filter(x=>U.f==='all'||(U.f==='inc'?x.a>0:x.c===U.f)).filter(x=>!q||x.n.toLowerCase().includes(q)||CAT[x.c].n.toLowerCase().includes(q));
+ const g={};L.forEach(x=>{(g[dlabel(x.t)]=g[dlabel(x.t)]||[]).push(x)});const sum=L.reduce((s,x)=>s+x.a,0);
+ return`${bar('Гүйлгээ')}<div class="scr" style="padding-top:0"><label class="row card" style="padding:4px 14px;margin-bottom:12px"><span style="color:var(--t3)">${ic('search')}</span><input id="q" value="${esc(U.q)}" placeholder="Хайх: хоол, такси…" style="flex:1;padding:10px 0;outline:none" aria-label="Гүйлгээ хайх"></label>
+<div class="chips">${F.map(([k,n])=>`<button class="chip ${U.f===k?'on':''}" data-a="f" data-k="${k}">${n}</button>`).join('')}</div>
+${q||U.f!=='all'?`<p class="lbl" style="margin:2px 0 8px">${L.length} гүйлгээ · нийт ${sum<0?'-':'+'}${fmt(sum)}</p>`:''}
+${L.length?Object.entries(g).map(([d,a])=>`<div class="lbl" style="margin:14px 0 4px;font-weight:600">${d}</div><div class="card" style="padding:4px 16px;margin:0">${a.map(txRow).join('')}</div>`).join(''):`<div class="empty"><div class="em">🔍</div><b style="color:var(--tx)">Гүйлгээ олдсонгүй</b><p style="margin:6px 0 18px">Шүүлтүүрээ өөрчлөх эсвэл шинэ гүйлгээ нэмээрэй.</p><button class="btn gh" data-a="fclear">Шүүлтүүр цэвэрлэх</button></div>`}</div>${tabs()}`};
+V.bud=()=>{const B=budTotal(),T=totals();
+ return`${bar('Төсөв')}<div class="scr" style="padding-top:0"><div class="hero"><div class="lbl">${new Date().getMonth()+1}-р сарын төсөв</div><div class="big">${fmt(B)}</div><span class="pill">${B-T.exp>=0?'Үлдсэн: '+fmt(B-T.exp):'Хэтэрсэн: '+fmt(T.exp-B)}</span></div>
+<div class="sec"><h2>Ангиллаар</h2><span class="lbl">Дарж засна</span></div>${Object.entries(S.budget).map(([k,v])=>{const s=spent(k),p=pct(s,v);return`<button class="card" data-a="bedit" data-k="${k}" style="width:100%;text-align:left;display:block"><div class="row"><span class="em">${CAT[k].e}</span><div style="flex:1"><b>${CAT[k].n}</b><div class="lbl">${fmt(s)} / ${v.toLocaleString('en-US')}</div></div><b style="color:var(--${p>=90?'er':p>=70?'wa':'tx'})">${p}%</b></div><div class="prog ${lvl(p)}"><i style="width:${p}%"></i></div></button>`}).join('')}</div>${tabs()}`};
+V.goals=()=>{const ts=S.goals.reduce((a,g)=>a+g.t,0),ss=S.goals.reduce((a,g)=>a+g.s,0);
+ return`${bar('Зорилго','','<button class="ib" data-a="gnew" aria-label="Зорилго нэмэх">+</button>')}<div class="scr" style="padding-top:0"><div class="card" style="background:var(--brs)"><div class="lbl">Нийт хуримтлал</div><div style="font-size:24px;font-weight:800;margin:4px 0">${fmt(ss)} <span class="lbl" style="font-weight:500">/ ${ts.toLocaleString('en-US')}</span></div><div class="prog"><i style="width:${pct(ss,ts)}%"></i></div></div>
+${S.goals.map(g=>{const p=pct(g.s,g.t);return`<button class="card" data-a="goal" data-id="${g.id}" style="width:100%;text-align:left;display:block"><div class="row"><span class="em">${g.e}</span><div style="flex:1"><b>${esc(g.n)}</b><div class="lbl">${fmt(g.s)} / ${g.t.toLocaleString('en-US')}</div></div><b>${p}%</b></div><div class="prog ${p>=100?'ok':''}"><i style="width:${p}%"></i></div></button>`}).join('')}
+<button class="btn gh" data-a="gnew">+ Зорилго нэмэх</button></div>${tabs()}`};
+V.goal=()=>{const g=S.goals.find(x=>x.id===U.sel);if(!g){U.r='home';U.tab='goals';return V.goals()}const p=pct(g.s,g.t),left=Math.max(0,g.t-g.s),mo=left?Math.ceil(left/100000):0;
+ return`${bar(esc(g.n),'gback',`<button class="ib" data-a="gdel" aria-label="Зорилго устгах" style="color:var(--er)">🗑</button>`)}<div class="scr"><div class="card" style="text-align:center"><div style="font-size:40px">${g.e}</div><div class="ring" style="--p:${p}"><div>${p}%<small>биеллээ</small></div></div><b style="font-size:20px">${fmt(g.s)} / ${g.t.toLocaleString('en-US')}</b><p class="lbl" style="margin-top:6px">${left?fmt(left)+' дутуу байна':'Зорилго биеллээ 🎉'}</p>${left?`<div class="note" style="text-align:left">💡 Сар бүр ₮100,000 хадгалбал ${mo} сард биелнэ</div>`:''}</div>
+<div class="sec"><h2>Сүүлийн хуримтлал</h2></div><div class="card" style="padding:4px 16px">${g.log.length?[...g.log].sort((a,b)=>b[0]-a[0]).map(([t,a])=>`<div class="tx"><span class="em">🏦</span><span><b>Хадгаламж нэмсэн</b><small>${dlabel(t)}</small></span><span class="am pos">+${fmt(a)}</span></div>`).join(''):'<p class="lbl" style="padding:14px 0">Одоогоор хуримтлал алга</p>'}</div>
+${left?'<button class="btn" data-a="gadd">Хадгаламж нэмэх</button>':''}</div>`};
+V.rep=()=>{const now=new Date();const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);const k=mkey(d);const real=-S.tx.filter(x=>mkey(x.t)===k&&x.a<0&&x.c!=='save').reduce((s,x)=>s+x.a,0);months.push([d.getMonth()+1,i===0?real:(real||S.hist[5-i]||0),i===0])}
+ const mx=Math.max(...months.map(m=>m[1]),1);const T=totals();const by={};thisMonth().filter(x=>x.a<0&&x.c!=='save').forEach(x=>by[x.c]=(by[x.c]||0)-x.a);const ent=Object.entries(by).sort((a,b)=>b[1]-a[1]);const C=['#fc4310','#3b82f6','#f59e0b','#22c55e','#a855f7','#14b8a6','#ef4444','#8a8a8a'];
+ const prev=months[4][1],diff=T.exp-prev;
+ return`${bar('Тайлан','repback')}<div class="scr"><div class="card"><div class="lbl">Энэ сарын зарлага</div><div style="font-size:28px;font-weight:800;margin:4px 0">${fmt(T.exp)}</div><div class="lbl" style="color:var(--${diff<=0?'ok':'er'})">${diff<=0?'↓ '+fmt(diff)+'-аар бага':'↑ '+fmt(diff)+'-аар их'} · өмнөх сартай харьцуулахад</div>
+<div class="bars" role="img" aria-label="Сүүлийн 6 сарын зарлага">${months.map(([m,v,on])=>`<div class="${on?'on':''}" title="${fmt(v)}"><span>${sht(v)}</span><i style="height:${Math.max(4,v/mx*100)}%"></i>${m}-р</div>`).join('')}</div></div>
+<div class="sec"><h2>Ангиллаар</h2></div><div class="card">${ent.length?`<div style="display:flex;height:14px;border-radius:9px;overflow:hidden;margin-bottom:14px">${ent.map(([k,v],i)=>`<i style="width:${v/T.exp*100}%;background:${C[i%8]}"></i>`).join('')}</div>`+ent.map(([k,v],i)=>`<div class="kv"><span class="row" style="gap:8px"><i style="width:10px;height:10px;border-radius:3px;background:${C[i%8]}"></i>${CAT[k].e} ${CAT[k].n}</span><span>${Math.round(v/T.exp*100)}% · ${fmt(v)}</span></div>`).join(''):'<p class="lbl">Энэ сар зарлага бүртгэгдээгүй</p>'}</div></div>`};
+V.me=()=>`${bar('Профайл')}<div class="scr" style="padding-top:0"><div class="card row"><div class="av">${esc(S.user.name.slice(0,1))}</div><div style="flex:1"><b style="font-size:18px">${esc(S.user.name)}</b><div class="lbl">${esc(S.user.email)}</div><span class="pill" style="background:var(--brs);color:var(--br);margin-top:6px">Loomi Pro</span></div></div>
+<div class="card" style="padding:4px 18px"><button class="set" data-a="rep"><span class="em" style="width:36px;height:36px;font-size:17px">📊</span><span>Тайлан</span><em>›</em></button><button class="set" data-a="theme" role="switch" aria-checked="${S.theme==='light'}"><span class="em" style="width:36px;height:36px;font-size:17px">${S.theme==='light'?'☀️':'🌙'}</span><span>Цайвар горим</span><i class="sw ${S.theme==='light'?'on':''}"></i></button><button class="set" data-a="rename"><span class="em" style="width:36px;height:36px;font-size:17px">👤</span><span>Нэр солих</span><em>›</em></button><div class="set"><span class="em" style="width:36px;height:36px;font-size:17px">💱</span><span>Валют</span><em>MNT (₮)</em></div><div class="set"><span class="em" style="width:36px;height:36px;font-size:17px">🌐</span><span>Хэл</span><em>Монгол</em></div></div>
+<div class="card" style="padding:4px 18px"><button class="set" data-a="reset"><span class="em" style="width:36px;height:36px;font-size:17px">↺</span><span>Демо өгөгдлийг сэргээх</span></button><button class="set" data-a="logout" style="color:var(--er)"><span class="em" style="width:36px;height:36px;font-size:17px">⎋</span><span>Гарах</span></button></div>
+<p class="demo">Loomi · дизайн ба прототайп: Анхбаярын Анар · UIX213</p></div>${tabs()}`;
+// add flow
+V.amt=()=>{const A=U.add,inc=A.type==='inc';const c=CAT[A.c];
+ return`${bar(inc?'Орлого нэмэх':'Зардал нэмэх','addclose')}<div class="scr" style="padding-bottom:24px"><div class="seg" role="tablist"><button class="${!inc?'on':''}" data-a="atype" data-k="exp" role="tab" aria-selected="${!inc}">Зарлага</button><button class="${inc?'on':''}" data-a="atype" data-k="inc" role="tab" aria-selected="${inc}">Орлого</button></div>
+<div class="amt" aria-live="polite">₮ ${A.v?Number(A.v).toLocaleString('en-US'):'0'}</div><p class="lbl" style="text-align:center">${inc?'Үлдэгдэл дээр нэмэгдэнэ':'Үлдэгдлээс хасагдана'}</p>
+<div style="text-align:center;margin:14px 0"><button class="chip" data-a="acat">${c.e} ${c.n} ▾</button></div>
+<div class="qa">${(inc?[500000,1000000,2400000]:[5000,12000,50000]).map(v=>`<button data-a="aq" data-k="${v}">₮${v>=1e6?(v/1e6)+'сая':v/1e3+'мян'}</button>`).join('')}</div>
+<div class="kp">${['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k=>`<button data-a="key" data-k="${k}" aria-label="${k==='⌫'?'Устгах':k}">${k}</button>`).join('')}</div><div style="height:16px"></div><button class="btn" data-a="anext" ${+A.v>0?'':'disabled'}>Үргэлжлүүлэх</button></div>`};
+V.cat=()=>{const A=U.add,L=A.type==='inc'?INC:EXP;return`${bar('Ангилал сонгох','aback')}<div class="scr" style="padding-bottom:24px"><div class="cats">${L.map(([k,e,n])=>`<button class="cat ${A.c===k?'on':''}" data-a="cpick" data-k="${k}" aria-pressed="${A.c===k}"><span class="em">${e}</span>${n}</button>`).join('')}</div><div style="height:28px"></div><button class="btn" data-a="cnext">Үргэлжлүүлэх</button></div>`};
+V.rev=()=>{const A=U.add,c=CAT[A.c],v=+A.v,inc=A.type==='inc';const bud=S.budget[A.c];let warn='';if(!inc&&bud){const p=pct(spent(A.c)+v,bud);warn=`<div class="note ${p>=100?'er':''}">${p>=100?'⚠️':'💡'} Энэ гүйлгээний дараа «${c.n}» төсвийн ${p}% ${p>=100?'дуусч, хэтэрнэ':'ашиглагдана'}</div>`}
+ const ds=[[0,'Өнөөдөр'],[1,'Өчигдөр'],[2,'Уржигдар']];
+ return`${bar('Баталгаажуулах','aback2')}<div class="scr" style="padding-bottom:24px"><div style="text-align:center;margin:10px 0 18px"><div class="lbl">Нийт дүн</div><div style="font-size:38px;font-weight:800" class="${inc?'pos':''}">${inc?'+':'-'}${fmt(v)}</div></div>
+<div class="card" style="padding:2px 18px"><div class="kv"><span>Ангилал</span><span>${c.e} ${c.n}</span></div><div class="kv" style="align-items:center"><span>Огноо</span><span class="row" style="gap:6px">${ds.map(([d,n])=>`<button class="chip ${A.d===d?'on':''}" style="padding:5px 10px;font-size:12px" data-a="adate" data-k="${d}">${n}</button>`).join('')}</span></div><div class="kv" style="border:0"><span>Данс</span><span>Үндсэн · ****4821</span></div></div>
+<label class="lbl">Нэр / тэмдэглэл (сонголттой)<input class="inp" id="an" maxlength="40" value="${esc(A.n)}" placeholder="Жишээ: Хамт олонтойгоо үдийн хоол"></label>${warn}
+<button class="btn" data-a="asave" ${A.saving?'disabled':''}>${A.saving?'<span class="spin"></span> Хадгалж байна…':'Хадгалах'}</button></div>`};
+V.ok=()=>{const x=S.tx.find(t=>t.id===U.sel)||{c:'oth',n:'',a:0};const c=CAT[x.c];return`<div class="scr" style="text-align:center;padding-bottom:30px"><div class="succ">${'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'}</div><h2 style="font-size:26px;font-weight:800">Амжилттай!</h2><p class="lbl" style="margin:6px 0 24px">Гүйлгээ амжилттай хадгалагдлаа</p><div class="card row" style="justify-content:center"><span class="em">${c.e}</span><b>${esc(x.n)}</b><b class="${x.a>0?'pos':''}">${x.a>0?'+':'-'}${fmt(x.a)}</b></div><div style="height:30px"></div><button class="btn" data-a="okhome">Нүүр рүү буцах</button><div style="height:10px"></div><button class="btn gh" data-a="add">Дахин нэмэх</button></div>`};
+function alerts(){const A=[];Object.entries(S.budget).forEach(([k,v])=>{const p=pct(spent(k),v);if(p>=90)A.push(['⚠️',`«${CAT[k].n}» төсөв ${p}% ашиглагдсан`,p>=100?'Төсөв хэтэрлээ':'Төсөв дуусах дөхлөө'])});S.goals.forEach(g=>{const p=pct(g.s,g.t);if(p>=75&&p<100)A.push(['🎯',`«${g.n}» зорилго ${p}% биеллээ`,'Бараг хүрлээ'])});return A}
+// sheets
+function sheet(){const s=U.sheet;if(!s)return'';
+ if(s.k==='tx'){const x=S.tx.find(t=>t.id===s.id);if(!x)return'';const c=CAT[x.c],b=S.budget[x.c];return`<div class="ov" data-a="close"><div class="sh" data-stop role="dialog" aria-label="Гүйлгээний дэлгэрэнгүй"><div style="text-align:center"><span class="em" style="margin:0 auto;width:60px;height:60px;font-size:28px">${c.e}</span><div style="font-size:30px;font-weight:800;margin:10px 0 2px" class="${x.a>0?'pos':''}">${x.a>0?'+':'-'}${fmt(x.a)}</div><b>${esc(x.n)}</b><div><span class="pill" style="background:var(--oks);color:var(--ok);margin-top:8px">✓ Хадгалагдсан</span></div></div>
+<div style="margin:16px 0"><div class="kv"><span>Ангилал</span><span>${c.e} ${c.n}</span></div><div class="kv"><span>Огноо</span><span>${dlabel(x.t)}, ${tlabel(x.t)}</span></div><div class="kv"><span>Данс</span><span>Үндсэн · ****4821</span></div>${x.note?`<div class="kv"><span>Тэмдэглэл</span><span>${esc(x.note)}</span></div>`:''}${b&&x.a<0?`<div class="kv"><span>${c.n} төсөвт</span><span>${fmt(spent(x.c))} / ${b.toLocaleString('en-US')}</span></div>`:''}</div>
+<button class="btn dg" data-a="txdel" data-id="${x.id}">Устгах</button><div style="height:10px"></div><button class="btn gh" data-a="close">Хаах</button></div></div>`}
+ if(s.k==='del')return`<div class="ov c" data-a="close"><div class="dlg" data-stop role="alertdialog"><h3>Устгах уу?</h3><p class="lbl" style="margin:8px 0 18px">«${esc(s.n)}» гүйлгээг устгавал буцаах боломжгүй.</p><div class="row"><button class="btn gh" data-a="close">Болих</button><button class="btn dg" data-a="${s.act}" data-id="${s.id}">Устгах</button></div></div></div>`;
+ if(s.k==='bud'){const k=s.c,v=s.v;return`<div class="ov" data-a="close"><div class="sh" data-stop role="dialog"><h3>${CAT[k].e} ${CAT[k].n}ны сарын төсөв</h3><p class="lbl">Сар бүр энэ ангилалд зарцуулах дээд хэмжээ</p><div class="amt" style="margin:18px 0 8px">₮ ${v.toLocaleString('en-US')}</div><input type="range" min="50000" max="2000000" step="10000" value="${v}" id="br" style="width:100%;accent-color:#fc4310" aria-label="Төсвийн хэмжээ"><div class="qa" style="margin-top:12px">${[200000,400000,600000,1000000].map(q=>`<button data-a="bq" data-k="${q}">₮${q>=1e6?'1сая':q/1e3+'к'}</button>`).join('')}</div><div class="note">Энэ сар аль хэдийн ${fmt(spent(k))} зарцуулсан</div><button class="btn" data-a="bsave">Хадгалах</button><div style="height:10px"></div><button class="btn gh" data-a="close">Болих</button></div></div>`}
+ if(s.k==='gadd'){const g=S.goals.find(x=>x.id===U.sel);const after=pct(g.s+s.v,g.t);return`<div class="ov" data-a="close"><div class="sh" data-stop role="dialog"><h3>Хадгаламж нэмэх</h3><p class="lbl">${g.e} ${esc(g.n)}</p><div class="amt" style="margin:16px 0 8px">₮ ${s.v.toLocaleString('en-US')}</div><div class="qa">${[50000,100000,200000,500000].map(q=>`<button data-a="gq" data-k="${q}" style="${q===s.v?'border-color:var(--br);color:var(--br)':''}">₮${q/1e3}к</button>`).join('')}</div><div class="kv" style="margin-top:14px"><span>Хаанаас</span><span>Үндсэн данс · ${fmt(balance())}</span></div><div class="note">Нэмсний дараа зорилго ${pct(g.s,g.t)}% → ${after}% болно</div>${s.v>balance()?'<div class="note er">⚠️ Үлдэгдэл хүрэлцэхгүй байна</div>':''}<button class="btn" data-a="gsave" ${s.v>balance()?'disabled':''}>Хадгаламж нэмэх</button><div style="height:10px"></div><button class="btn gh" data-a="close">Болих</button></div></div>`}
+ if(s.k==='gnew')return`<div class="ov" data-a="close"><div class="sh" data-stop role="dialog"><h3>Шинэ зорилго</h3><p class="lbl">Хуримтлуулах дүнгээ тодорхойл</p><div class="row" style="gap:8px;margin:16px 0;flex-wrap:wrap">${['🗾','🛡️','📱','🚗','🏠','🎓','💻','🎸'].map(e=>`<button class="em" data-a="ge" data-k="${e}" style="${s.e===e?'border:2px solid var(--br);background:var(--brs)':''}" aria-pressed="${s.e===e}">${e}</button>`).join('')}</div><label class="lbl">Зорилгын нэр<input class="inp" id="gn" maxlength="30" value="${esc(s.n)}" placeholder="Жишээ: Шинэ компьютер"></label><div style="height:12px"></div><label class="lbl">Зорилтот дүн (₮)<input class="inp" id="gt" inputmode="numeric" value="${s.t?s.t.toLocaleString('en-US'):''}" placeholder="1,200,000"></label>${s.err?`<div class="note er" role="alert">⚠️ ${s.err}</div>`:'<div style="height:18px"></div>'}<button class="btn" data-a="gcreate">Зорилго үүсгэх</button><div style="height:10px"></div><button class="btn gh" data-a="close">Болих</button></div></div>`;
+ if(s.k==='notif'){const A=alerts();return`<div class="ov" data-a="close"><div class="sh" data-stop role="dialog"><h3>Мэдэгдэл</h3><div style="margin-top:10px">${A.length?A.map(([e,t,s2])=>`<div class="tx"><span class="em">${e}</span><span><b>${s2}</b><small>${t}</small></span></div>`).join(''):'<div class="empty"><div class="em">🔔</div>Шинэ мэдэгдэл алга</div>'}</div><div style="height:12px"></div><button class="btn gh" data-a="close">Хаах</button></div></div>`}
+ if(s.k==='logout')return`<div class="ov c" data-a="close"><div class="dlg" data-stop role="alertdialog"><h3>Гарах уу?</h3><p class="lbl" style="margin:8px 0 18px">Та Loomi-оос гарах гэж байна. Дахин нэвтрэх шаардлагатай болно.</p><div class="row"><button class="btn gh" data-a="close">Болих</button><button class="btn dg" data-a="dologout">Гарах</button></div></div></div>`;
+ if(s.k==='reset')return`<div class="ov c" data-a="close"><div class="dlg" data-stop role="alertdialog"><h3>Демо өгөгдлийг сэргээх үү?</h3><p class="lbl" style="margin:8px 0 18px">Таны нэмсэн бүх гүйлгээ, зорилго устаж, анхны жишээ өгөгдөл сэргэнэ.</p><div class="row"><button class="btn gh" data-a="close">Болих</button><button class="btn dg" data-a="doreset">Сэргээх</button></div></div></div>`;
+ if(s.k==='rename')return`<div class="ov" data-a="close"><div class="sh" data-stop role="dialog"><h3>Нэр солих</h3><label class="lbl">Нэр<input class="inp" id="nm" maxlength="24" value="${esc(S.user.name)}"></label><div style="height:16px"></div><button class="btn" data-a="dorename">Хадгалах</button></div></div>`;
+ return''}
+function render(){const r=U.r;let h;
+ if(r==='splash')h=V.splash();else if(r==='onb')h=V.onb();else if(r==='signin')h=V.signin();
+ else if(r==='home')h=V[U.tab]();else h=V[r]();
+ const a=$('#app'),sc=a.querySelector('.scr'),st=sc&&a.dataset.v===r+U.tab?sc.scrollTop:0;
+ a.innerHTML=h+sheet()+(U.toast?`<div class="toast ${U.toast[1]||''}" role="status">${U.toast[1]==='er'?'⚠️':'✓'} ${U.toast[0]}</div>`:'');a.dataset.v=r+U.tab;
+ const ns=a.querySelector('.scr');if(ns&&st)ns.scrollTop=st}
+function go(r){U.r=r;U.err='';render();const s=$('.scr');if(s)s.scrollTop=0}
+function toast(t,k){U.toast=[t,k];render();clearTimeout(toast.h);toast.h=setTimeout(()=>{U.toast=null;render()},2600)}
+const A={
+ obnext(){if(U.ob<2){U.ob++;render()}else{S.onb=true;save();go('signin')}},obskip(){S.onb=true;save();go('signin')},
+ tab(e){U.tab=e.dataset.k;U.r='home';U.sheet=null;render();const s=$('.scr');if(s)s.scrollTop=0},
+ add(){U.add={type:'exp',v:'',c:'food',d:0,n:''};U.sheet=null;go('amt')},addclose(){U.add=null;go('home')},
+ atype(e){U.add.type=e.dataset.k;U.add.c=e.dataset.k==='inc'?'sal':'food';render()},
+ key(e){const k=e.dataset.k,A2=U.add;if(k==='⌫')A2.v=A2.v.slice(0,-1);else if(A2.v.length<9)A2.v=(A2.v+k).replace(/^0+/,'');render()},
+ aq(e){U.add.v=e.dataset.k;render()},acat(){go('cat')},anext(){if(+U.add.v>0)go('cat')},
+ aback(){go('amt')},cpick(e){U.add.c=e.dataset.k;render()},cnext(){go('rev')},aback2(){U.add.n=($('#an')||{}).value||U.add.n;go('cat')},
+ adate(e){U.add.n=$('#an').value;U.add.d=+e.dataset.k;render()},
+ asave(){const A2=U.add;A2.n=$('#an').value.trim();A2.saving=true;render();setTimeout(()=>{const now=new Date();const t=at(A2.d,now.getHours(),now.getMinutes());const id=Math.max(0,...S.tx.map(x=>x.id))+1;S.tx.push({id,c:A2.c,n:A2.n||CAT[A2.c].n,a:A2.type==='inc'?+A2.v:-A2.v,t,note:''});save();U.sel=id;U.add=null;go('ok')},700)},
+ okhome(){U.tab='home';go('home');toast('Гүйлгээ амжилттай хадгалагдлаа')},
+ tx(e){U.sheet={k:'tx',id:+e.dataset.id};render()},close(){U.sheet=null;render()},
+ txdel(e){const x=S.tx.find(t=>t.id===+e.dataset.id);U.sheet={k:'del',id:x.id,n:x.n,act:'dotxdel'};render()},
+ dotxdel(e){const id=+e.dataset.id,x=S.tx.find(t=>t.id===id);if(x&&x.c==='save'){const g=S.goals.find(g=>g.n===x.n);if(g){g.s=Math.max(0,g.s+x.a);const i=g.log.findIndex(l=>l[0]===x.t);if(i>-1)g.log.splice(i,1)}}S.tx=S.tx.filter(t=>t.id!==id);save();U.sheet=null;toast('Гүйлгээ устгагдлаа')},
+ f(e){U.f=e.dataset.k;render()},fclear(){U.f='all';U.q='';render()},
+ bedit(e){U.sheet={k:'bud',c:e.dataset.k,v:S.budget[e.dataset.k]};render()},bq(e){U.sheet.v=+e.dataset.k;render()},
+ bsave(){S.budget[U.sheet.c]=U.sheet.v;save();U.sheet=null;toast('Төсөв шинэчлэгдлээ')},
+ goal(e){U.sel=+e.dataset.id;go('goal')},gback(){U.tab='goals';go('home')},
+ gadd(){U.sheet={k:'gadd',v:100000};render()},gq(e){U.sheet.v=+e.dataset.k;render()},
+ gsave(){const g=S.goals.find(x=>x.id===U.sel),v=U.sheet.v;if(v>balance())return;const t=Date.now();g.s+=v;g.log.push([t,v]);S.tx.push({id:Math.max(0,...S.tx.map(x=>x.id))+1,c:'save',n:g.n,a:-v,t,note:''});save();U.sheet=null;toast(g.s>=g.t?'Зорилго биеллээ! 🎉':'Хадгаламж нэмэгдлээ')},
+ gdel(){const g=S.goals.find(x=>x.id===U.sel);U.sheet={k:'del',id:g.id,n:g.n,act:'dogdel'};render()},
+ dogdel(e){S.goals=S.goals.filter(g=>g.id!==+e.dataset.id);save();U.sheet=null;U.tab='goals';go('home');toast('Зорилго устгагдлаа')},
+ gnew(){U.sheet={k:'gnew',e:'💻',n:'',t:0};render()},ge(e){const s=U.sheet;s.n=$('#gn').value;s.t=+String($('#gt').value).replace(/\D/g,'')||0;s.e=e.dataset.k;render()},
+ gcreate(){const s=U.sheet;s.n=$('#gn').value.trim();s.t=+String($('#gt').value).replace(/\D/g,'')||0;if(!s.n){s.err='Зорилгын нэрээ оруулна уу';return render()}if(s.t<10000){s.err='Зорилтот дүн ₮10,000-аас багагүй байна';return render()}S.goals.push({id:Math.max(0,...S.goals.map(g=>g.id))+1,e:s.e,n:s.n,t:s.t,s:0,log:[]});save();U.sheet=null;toast('Шинэ зорилго үүслээ')},
+ notif(){U.sheet={k:'notif'};render()},rep(){go('rep')},repback(){U.tab='me';go('home')},
+ theme(){S.theme=S.theme==='light'?'dark':'light';document.documentElement.dataset.theme=S.theme;save();render()},
+ rename(){U.sheet={k:'rename'};render()},dorename(){const v=$('#nm').value.trim();if(v){S.user.name=v;save()}U.sheet=null;toast('Нэр шинэчлэгдлээ')},
+ reset(){U.sheet={k:'reset'};render()},doreset(){const th=S.theme;S=seed();S.auth=true;S.onb=true;S.theme=th;save();U.sheet=null;U.tab='home';go('home');toast('Демо өгөгдөл сэргээгдлээ')},
+ logout(){U.sheet={k:'logout'};render()},dologout(){S.auth=false;save();U.sheet=null;go('signin')}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;if(el.classList.contains('ov')&&e.target!==el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el)}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){U.q=e.target.value;const p=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)}if(e.target.id==='br'){U.sheet.v=+e.target.value;$('.sh .amt').textContent='₮ '+U.sheet.v.toLocaleString('en-US')}if(e.target.id==='gt'){const v=e.target.value.replace(/\D/g,'');e.target.value=v?(+v).toLocaleString('en-US'):''}});
+document.addEventListener('submit',e=>{if(e.target.dataset.f==='signin'){e.preventDefault();const em=e.target.em.value.trim(),pw=e.target.pw.value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){U.err='Имэйл хаягаа зөв оруулна уу';return render()}if(pw.length<4){U.err='Нууц үг дор хаяж 4 тэмдэгттэй байна';return render()}S.user.email=em;S.auth=true;save();U.tab='home';go('home')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&U.sheet){U.sheet=null;render()}if(U.r==='amt'&&!U.sheet&&document.activeElement.tagName!=='INPUT'){if(/^\d$/.test(e.key))A.key({dataset:{k:e.key}});else if(e.key==='Backspace')A.key({dataset:{k:'⌫'}});else if(e.key==='Enter')A.anext()}});
+render();if(U.r==='splash')setTimeout(()=>{go(S.onb?'signin':'onb')},1300);
+</script></body></html>
