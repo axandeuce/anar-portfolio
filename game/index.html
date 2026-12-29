@@ -387,7 +387,7 @@ const BAL={
  bodyHead:1.25, check:1.4,                 // body shot followed by a head shot / check hook on an advancing man
  cut:{jab:.010,check:.014,cross:.018,lunge:.021,upper:.016,hkick:.026,elbow:.046,ground:.016,knee:.020},  // chance to open a cut, per point of damage
  swell:.050, bleed:.045,                   // swelling per point of damage / health lost per second per unit of open cut
- doctor:[2.3,3.4], doctorStop:[.22,.62],   // cut severity that brings the doctor in, and how often he waves it off
+ doctor:[2.3,3.4], doctorStop:[.16,.55],   // cut severity that brings the doctor in, and how often he waves it off
  limp:55,                                  // leg health below which the lead leg starts to drag
  feintCost:2, feintWindow:.62,
  clinch:{punch:[2.0,3.6,.55],elbow:[3.9,8,.85],kneeB:[4.8,8,.90],kneeH:[6.8,13,1.15],drain:1.3,wall:2.6},   // damage, stamina, seconds
@@ -400,7 +400,7 @@ const SUBS={kimura:{n:'КИМУРА',q:.92},armbar:{n:'ГАР МӨЧЛӨХ',q:1.
 /* fighter styles: every edge is paid for somewhere else */
 const ARCH={
  striker:{n:'Цохигч',good:'хурдан, хүчтэй цохилт, урт цуврал',bad:'татаж унагаалт, өчилтийн эсрэг сул',dmg:1.03,spd:1.01,combo:1.31,kick:1.05,tdA:-.04,tdD:-.15,clinch:-.03,esc:1.05,trans:-.03,gnp:1,subA:.80,subD:.84,regen:1,whiff:1,chin:1,walk:1.02,tac:'box'},
- wrestler:{n:'Бөх',good:'татаж унагаах, дээрээс дарах, газрын цохилт',bad:'цохилт нь удаан, өшиглөлт сул',dmg:1,spd:1,combo:1.2,kick:.88,tdA:.19,tdD:.15,clinch:.13,esc:.68,trans:.15,gnp:1.16,subA:1,subD:1.05,regen:1,whiff:1,chin:1,walk:1,tac:'wrestle'},
+ wrestler:{n:'Бөх',good:'татаж унагаах, дээрээс дарах, газрын цохилт',bad:'цохилт нь удаан, өшиглөлт сул',dmg:1,spd:1,combo:1.2,kick:.88,tdA:.14,tdD:.13,clinch:.13,esc:.68,trans:.15,gnp:1.16,subA:1,subD:1.05,regen:1,whiff:1,chin:1,walk:1,tac:'wrestle'},
  sub:{n:'Өчилтийн мастер',good:'боох, мөчлөх барилт, өчилтөөс мултрах',bad:'толгойн цохилтод эмзэг',dmg:1,spd:1.01,combo:1.22,kick:.98,tdA:.13,tdD:0,clinch:.05,esc:.84,trans:.14,gnp:.94,subA:1.26,subD:1.28,regen:1,whiff:1,chin:1.03,walk:1,tac:'wrestle'},
  brawler:{n:'Цохиурч',good:'нэг цохилтын хүч, бат эрүү',bad:'удаан, тамир хурдан дуусна, унагаалтад сул',dmg:1.14,spd:.95,combo:1.15,kick:1,tdA:-.03,tdD:-.05,clinch:.05,esc:1,trans:0,gnp:1.08,subA:.78,subD:.92,regen:.86,whiff:1.15,chin:.90,walk:.98,tac:'box'},
  pressure:{n:'Шахалтын тулаанч',good:'тамир хурдан сэргэнэ, байнга урагшилна',bad:'нэг цохилтын хүч бага, амархан зүсэгдэнэ',dmg:.90,spd:.99,combo:1.23,kick:1,tdA:.02,tdD:.03,clinch:.08,esc:.96,trans:.03,gnp:1,subA:.95,subD:1,regen:1.20,whiff:.7,chin:1.03,walk:1.07,cut:1.3,tac:'pressure'}
@@ -427,10 +427,31 @@ const FSM={
  hit:['idle','clinch',...HURT,'win'], rocked:['idle','kd','down','gBot','clinch','win'], kd:['idle','down','gBot','win'], rise:['idle','down','win'],
  gTop:['idle','gBot','down','win'], gBot:['rise','idle','gTop','down','win'], down:['beaten'], win:['idle'], beaten:['idle']
 };
+/* called on every change of state: nothing a state set up may outlive it */
+function exitState(f,next){
+  if(f.state==='gTop'||f.state==='gBot'){f.gAnim=0; f.gPending=false; f.gHit=null; f.hmv=0; f.headS=0; if(next!=='gTop'&&next!=='gBot') f.post=f.postW=.5;}
+  if(f.state==='clinch') f.cA=null;
+  if(f.state==='attack'&&next!=='attack'){f.missed=false; f.lp=null; f.tempo=1;}
+}
+/* fail-safe: no temporary state can outlive its limit, and a partner's exit always releases the other man */
+const LIMIT={attack:2.8,shoot:1.2,grab:.9,slip:.75,feint:.6,dash:.6,hit:1.4,rocked:4.2,kd:4,rise:1.9};
+function watchdog(){
+  const g=ground,c=clinch;
+  if(g&&(g.top.state!=='gTop'||g.bot.state!=='gBot'||g.top===g.bot)){ground=null; for(const f of [g.top,g.bot]) if(f.state==='gTop'||f.state==='gBot') setState(f,f===g.bot&&FSM.gBot.includes('rise')?'rise':'idle',true);}
+  if(g&&ground&&g.sub&&(g.sub.t>BAL.sub.time+.5||![g.top,g.bot].includes(g.sub.by))) g.sub=null;
+  if(g&&ground&&g.trans&&g.trans.t>g.trans.dur+.5) g.trans=null;
+  if(c&&(c.a.state!=='clinch'||c.b.state!=='clinch')) breakClinch();
+  for(const f of [pl,ai]){
+    if((f.state==='gTop'||f.state==='gBot')&&!ground) setState(f,'idle',true);
+    if(f.state==='clinch'&&!clinch) setState(f,'idle',true);
+    if(LIMIT[f.state]&&f.t>LIMIT[f.state]) setState(f,'idle',true);
+    if(isFinite(f.px+f.pz+f.fx+f.fz)){f.okx=f.px;f.okz=f.pz;} else{f.px=f.okx||0;f.pz=f.okz||0;f.fx=f===pl?1:-1;f.fz=0;f.vF=f.vS=0;}
+  }
+}
 function setState(f,next,force){
   if(!force&&!FSM[f.state].includes(next)) return false;
   if(f.state===next&&(next==='idle'||next==='move'||next==='block')) return true;
-  f.prev=f.state; f.state=next; f.t=0; f.gGuard=false;
+  exitState(f,next); f.prev=f.state; f.state=next; f.t=0; f.gGuard=false;
   if(next!=='attack') f.stall=0;
   return true;
 }
@@ -851,12 +872,18 @@ function legIK(h,Hy,lift,sole){
   const c=clamp((Hy-lift-sole-L.thigh*Math.cos(h))/L.shin,-1,1);
   return Math.min(0,-Math.acos(c)-h);
 }
+const TURN=9.2; // rad per second
+function glide(f,dt){ // critically damped, frame-rate independent
+  if(dt<=0) return; const T=f.ease>0?.13:.034,w=2/T,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),mx=f.ease>0?540:900;
+  let dx=f.rx-f.px,dz=f.rz-f.pz; const l=Math.hypot(dx,dz),cap=mx*T; if(l>cap){dx*=cap/l;dz*=cap/l;}
+  const gx=f.rx-dx,gz=f.rz-dz; f.rvx=f.rvx||0;f.rvz=f.rvz||0; const ax=(f.rvx+w*dx)*dt,az=(f.rvz+w*dz)*dt;
+  f.rvx=(f.rvx-w*ax)*e; f.rvz=(f.rvz-w*az)*e; f.rx=gx+(dx+ax)*e; f.rz=gz+(dz+az)*e;
+}
 function syncFighter(f,dt){
   const r=f.rig,p=f.pose;
   if(f.rx===undefined){f.rx=f.px;f.rz=f.pz;}
-  if(f.ease>0) f.ease-=dt;
-  const kpos=1-Math.exp(-dt*(f.ease>0?4.5:22));
-  f.rx+=(f.px-f.rx)*kpos; f.rz+=(f.pz-f.rz)*kpos;
+  if(f.ease>0) f.ease-=dt; else if(Math.hypot(f.px-f.rx,f.pz-f.rz)>26) f.ease=.12;
+  glide(f,dt);
   f.mb+=((ready(f)||f.state==='rocked'?f.moving:0)-f.mb)*(1-Math.exp(-dt*9));
   let fh=p.fh,bh=p.bh,fk=p.fk,bk=p.bk,dy=p.dy,fs=p.fs,bs=p.bs,tl=p.tl,tw=p.tw,hd=p.hd,fe=p.fe,be=p.be;
   const upright=Math.abs(p.rot)<.3&&f.state!=='gTop';
@@ -890,8 +917,8 @@ function syncFighter(f,dt){
   if(f.wF>.001) fk+=(legIK(fh,Hy,liftF,4.8)-fk)*f.wF;
   if(f.wB>.001) bk+=(legIK(bh,Hy,liftB,6.4)-bk)*f.wB;
   r.root.position.set(f.rx,0,f.rz);
-  const yaw=Math.atan2(-f.fz,f.fx); let d=yaw-f.yaw; while(d>PI)d-=2*PI; while(d<-PI)d+=2*PI;
-  f.yaw+=d*(1-Math.exp(-dt*12)); r.root.rotation.y=f.yaw;
+  const yaw=Math.atan2(-f.fz,f.fx); let d=Math.atan2(Math.sin(yaw-f.yaw),Math.cos(yaw-f.yaw)); const turn=TURN*dt;
+  f.yaw+=clamp(d*(1-Math.exp(-dt*12)),-turn,turn); r.root.rotation.y=f.yaw;
   r.body.position.y=Hy; r.body.rotation.set(0,p.by,-p.rot); if(Math.abs(f.rollV)>.01) r.body.quaternion.multiply(_rq.setFromAxisAngle(_ry,f.rollV));
   r.torso.rotation.set(sway*.035+p.lean,tw,-tl);
   r.head.rotation.set(-sway*.02-p.lean*.45,-tw*.6,-hd);
@@ -950,7 +977,7 @@ function driveRig(f,o,dt){
     case 'clinch':{ // controlling man: collar tie and overhook. the other: hands on the biceps and ribs
       const W=o.rig.eng.world,ctl=clinch&&clinch.a===f,near=f.fx>0?1:-1,A=f.cA,sd=near; // near: sign that brings a hand to the camera side
       const inR=E.mir?'L':'R',inL=E.mir?'R':'L',v=(b,x,y,z)=>new THREE.Vector3(b.x+x*f.fx,b.y+y,b.z+z);
-      const push=Math.sin(time*2.6+f.ph)*.5+.5; c.look=null; c.lean=ctl?{sp:.20+.05*push,cr:5+3*push,sr:.17*f.fx,hp:.05,hr:-.20*f.fx}:{sp:.26-.05*push,cr:9,sr:.17*f.fx,hp:.16,hr:-.22*f.fx};
+      const push=Math.sin(time*2.6+f.ph)*.5+.5; c.look=null; c.lean=ctl?{sp:.20+.05*push,cr:5+3*push,sr:.23*f.fx,hp:.05,hr:-.20*f.fx}:{sp:.26-.05*push,cr:9,sr:.23*f.fx,hp:.16,hr:-.22*f.fx};
       if(f.wantBlock&&!A) c.lean={sp:.38,cr:13,sr:.05*f.fx,hp:.32,hr:-.2*f.fx};
       const hz=8; let far=ctl?v(W.head,6,-9,-hz):v(W.chest,-2,2,-20), nr=ctl?v(W.head,5,-10,hz):v(W.chest,2,-6,20);
       if(A){const T=A.t,at=A.at,wd=S(0,at*.62,T)*(1-S(at*.62,at,T)),go=S(at*.55,at,T)*(1-S(at+.05,A.dur,T));
@@ -1002,7 +1029,7 @@ function driveRig(f,o,dt){
       if(mine&&sub.type!=='rnc'){const arm=W[o.rig.eng.mir?'fistL':'fistR'],jit=Math.sin(time*31)*.8; c.hands=[{s:offS,t:v(arm,2,1+jit,-4),w:.95},{s:hitS,t:v(arm,-3,-2+jit,4),w:.95}]; c.lean=sub.type==='armbar'?{sp:-.02-sub.m*.0015,hp:.5}:{sp:.30+sub.m*.002,sy:.2};}
       else if(sub&&!mine) c.lean={sp:.34,hp:.3};
       break;}
-    case 'gBot':{proc(); c.key='procB'; c.stand=false; c.lying=true; c.look=null; const sub=ground&&ground.sub,mine=sub&&sub.by===f,W=o.rig.eng.world,tr=ground&&ground.trans;
+    case 'gBot':{proc(); c.key='procB'; if(f.t<.5) c.w=9; c.stand=false; c.lying=true; c.look=null; const sub=ground&&ground.sub,mine=sub&&sub.by===f,W=o.rig.eng.world,tr=ground&&ground.trans;
       c.guard=sub?.35:f.isBlocking?1:.62; c.lean={hp:f.isBlocking?.4:.22,hy:f.headS*.62*f.fx,sy:f.headS*.34*f.fx};
       if(mine){c.guard=0; const v=(b,x,y,z)=>new THREE.Vector3(b.x+x*f.fx,b.y+y,b.z+z); c.hands=[{s:'L',t:v(W.head,2,2,-8),w:.9},{s:'R',t:v(W.head,2,2,8),w:.9}]; c.lean={sp:.42,hp:.45};}
       else if(sub&&sub.type==='armbar'){c.guard=.2; c.hands=[{s:E.mir?'L':'R',t:new THREE.Vector3(W.chest.x-6*o.fx,W.chest.y-6,W.chest.z+10),w:.85*Math.min(1,.3+sub.m/90)}];}
@@ -1126,7 +1153,8 @@ function camUpdate(dt){
   else if(cam.mode==='high'&&phase!=='over'){D+=25; ty=flat?330:372; ly-=flat?6:34;}
   if(phase==='over'){const w=resultInfo&&resultInfo.winner,l=w===pl?ai:pl;
     if(w&&!resultInfo.dec){ // knockout: a slow arc round the falling man that settles low
-      cam.orb=Math.min(1,(cam.orb||0)+dt/CAM.koTime); const e=cam.orb*cam.orb*(3-2*cam.orb); mx=(w.rx+l.rx-l.fx*70)/2;mz=l.rz;D=clamp(470+Math.abs(w.rx-l.rx)*.9,540,660)-60*e;yaw=-l.fx*.5*e;ly=104-30*e;ty=146-98*e;wp=2.4;wl=2.6;fov=27;}
+      cam.orb=Math.min(1,(cam.orb||0)+dt/CAM.koTime); const e=cam.orb*cam.orb*(3-2*cam.orb); mx=(w.rx+l.rx-l.fx*70)/2;mz=l.rz;D=clamp(470+Math.abs(w.rx-l.rx)*.9,540,660)-60*e;yaw=(Math.abs(mx)>130?-Math.sign(mx):-l.fx)*.5*e;       // always swing toward the middle of the cage
+      ly=104-30*e;ty=146-98*e;wp=2.4;wl=2.6;fov=27;}
     else if(w){mx=(w.rx*2+l.rx)/3;mz=w.rz;D=560;ly=128;ty=138;wp=1.3;wl=1.6;}}
   cam.yaw+=Math.atan2(Math.sin(yaw-cam.yaw),Math.cos(yaw-cam.yaw))*(1-Math.exp(-dt*CAM.yawW));
   let tx=mx*.96+Math.sin(cam.yaw)*D, tz=mz+Math.cos(cam.yaw)*D; const lx=mx,lz=mz;
@@ -1857,7 +1885,8 @@ function clinchUpdate(dt){
   drain(a,BAL.clinch.drain*dt); drain(b,(BAL.clinch.drain+(c.wall?BAL.clinch.wall:0)+k*.8)*dt);
   // drive: the controlling man walks the other toward the fence
   const drive=(a.mvF*(.75+.5*k)-b.mvF*(.55-.3*k))*62*dt; a.px+=a.fx*drive; b.px+=a.fx*drive; const side=(a.mvS*.6+b.mvS*.3)*40*dt; a.pz=clamp(a.pz+side,-190,95); if(Math.abs(drive)>.2){a.moving=b.moving=.6; a.walkT+=dt*6; b.walkT+=dt*6;}
-  const m=(a.px+b.px)/2; a.px+=(m-a.fx*35-a.px)*(1-Math.exp(-dt*9)); b.px+=(m+a.fx*35-b.px)*(1-Math.exp(-dt*9)); b.pz+=(a.pz-b.pz)*(1-Math.exp(-dt*9));
+  { const A=a.rig.eng&&a.rig.eng.has&&a.rig.eng.world,B=b.rig.eng&&b.rig.eng.has&&b.rig.eng.world,hd=A&&B?A.head.distanceTo(B.head):30; c.sep=clamp((c.sep||42)+(hd<25?95:-7)*dt,38,56); }   // heads closer than two skulls: ease the men apart
+  const m=(a.px+b.px)/2; a.px+=(m-a.fx*c.sep-a.px)*(1-Math.exp(-dt*9)); b.px+=(m+a.fx*c.sep-b.px)*(1-Math.exp(-dt*9)); b.pz+=(a.pz-b.pz)*(1-Math.exp(-dt*9));
   for(const f of [a,b]) if(f.cA&&clinch){const q=f.cA; q.t+=dt*pace(f); if(!q.hit&&q.t>=q.at){q.hit=true; clinchLand(f,f===a?b:a,q.k);} if(q.t>=q.dur) f.cA=null;}
   if(clinch&&(clinch.quiet>6||clinch.t>17)){sRef(0); breakClinch('ШҮҮГЧ САЛГАЛАА');}
 }
@@ -1932,7 +1961,7 @@ function collideBodies(a,b){
       if(k>0){let x=pen>=p2?hx:_g.x,z=pen>=p2?hz:_g.z; const l=Math.hypot(x,z); if(l<4){x=a.px-b.px;z=a.pz-b.pz;} const n=Math.hypot(x,z)||1; shove(a,x/n*k*.5,z/n*k*.5); shove(b,-x/n*k*.5,-z/n*k*.5);}
     }
   }else if(A&&B&&floorA!==floorB){                                           // someone standing over a body on the mat
-    const up=floorA?b:a, U=floorA?B:A, D=floorA?A:B; if(up.state==='shoot') return;
+    const up=floorA?b:a, U=floorA?B:A, D=floorA?A:B; if(up.state==='shoot'||up.ease>0) return;
     _lo.x=(U.footL.x+U.footR.x)/2;_lo.y=10;_lo.z=(U.footL.z+U.footR.z)/2; _mid.x=(D.footL.x+D.footR.x)/2;_mid.y=(D.footL.y+D.footR.y)/2;_mid.z=(D.footL.z+D.footR.z)/2;
     for(const [e,r] of [[D.head,30],[_mid,21]]){
       const g=segGap(_lo,U.belly,D.belly,e,_g); if(g<r){const away=Math.sign(up.px-(D.belly.x+e.x)/2)||-up.fx; shove(up,away*(r-g)*.35,0);}
@@ -1943,7 +1972,7 @@ function collideBodies(a,b){
 const WALLS=[]; for(let i=0;i<SIDES;i++){const a=(i+.5)*2*PI/SIDES; WALLS.push([Math.cos(a),-Math.sin(a)]);}
 function collideFence(f){
   const W=f.rig&&f.rig.eng&&f.rig.eng.has?f.rig.eng.world:null, pts=[[f.px,f.pz,24]];
-  if(W) pts.push([W.belly.x,W.belly.z,19],[W.chest.x,W.chest.z,21],[W.head.x,W.head.z,13],[W.footL.x,W.footL.z,9],[W.footR.x,W.footR.z,9]);
+  if(W) pts.push([W.belly.x,W.belly.z,19],[W.chest.x,W.chest.z,21],[W.head.x,W.head.z,13],[W.footL.x,W.footL.z,9],[W.footR.x,W.footR.z,9],[W.fistL.x,W.fistL.z,3],[W.fistR.x,W.fistR.z,3]);
   let hit=0;
   if(f.ease>0){pts.shift(); for(const [nx,nz] of WALLS){const q=f.px*nx+f.pz*nz-(APO-32); if(q>0){f.px-=nx*q; f.pz-=nz*q;}}}   // while he is still gliding there, only the destination is corrected
   for(const [nx,nz] of WALLS){let pen=0; for(const q of pts) pen=Math.max(pen,q[0]*nx+q[1]*nz-(APO-8-q[2])); if(pen>0){shove(f,-nx*pen,-nz*pen); hit=Math.max(hit,pen); if((ground&&(f===ground.top||f===ground.bot))||(clinch&&f.state==='clinch')){const o=f===pl?ai:pl; shove(o,-nx*pen,-nz*pen);}}}
@@ -2351,6 +2380,7 @@ function update(dt){
     for(const f of [pl,ai]) f.pz=clamp(f.pz,-215,115);
   }
   for(const f of [pl,ai]) if(f.state!=='clinch') f.cA=null;
+  if(phase==='fight'||phase==='roundEnd'||phase==='over') watchdog();
   if(phase!=='celebration'){collideBodies(pl,ai); collideFence(pl); collideFence(ai); refUpdate(dt);} else ref.moving=0;
   poseUpdate(pl,dt); poseUpdate(ai,dt); if(ref) poseUpdate(ref,dt);
   for(const f of floats){f.life-=dt;f.y+=34*dt;}
