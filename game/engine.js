@@ -279,7 +279,7 @@ class Rig{
       if(f.free>.6){f.p.copy(des);f.st=-1;}
       else if(f.st<0){
         const e=Math.hypot(pred.x-f.p.x,pred.z-f.p.z),th=(sp>25?13:11)*(O.free>.5?1.8:1);
-        if(e>th&&(O.st<0||O.st>.72)&&O.free<.6){f.st=0;f.a.copy(f.p);f.h=3.2+Math.min(6,e*.13);f.d=clamp(.24-sp*.00055,.13,.24);}
+        if(e>th&&(O.st<0||O.st>(sp>120?.74:.92))&&O.free<.6){f.st=0;f.a.copy(f.p);f.h=3.2+Math.min(6,e*.13);f.d=clamp(.24-sp*.00055,.13,.24);}
       }
       let lift=0;
       if(f.st>=0){
@@ -317,7 +317,22 @@ class Rig{
       const want=t.sub(B),k=fast?1-Math.exp(-dt*70):1-Math.exp(-dt*15);if(fast||o.quick)d.lerp(want,k);else{_v.copy(want).sub(d).multiplyScalar(k).clampLength(0,1300*dt);d.add(_v);}
       if(d.lengthSq()>.05)this.ik(I['arm'+s],I['fore'+s],h,B.add(d),new V3(hint[0],hint[1],hint[2]));
     }
+    this.settle(o,dt);
     this.write();
+  }
+  /* floor contact. FLR is how high each joint centre sits when that part of the body touches the mat. */
+  settle(o,dt){
+    const P=this.P;
+    if(o.lying)for(const s of 'LR'){ // toes and elbows bend instead of going through the canvas
+      const j=I['foot'+s],T=_v.copy(P[I['toe'+s]]).sub(P[j]),low=P[I['toe'+s]].y-2;
+      if(low<0){const h=Math.hypot(T.x,T.z),L=T.length()||1,a0=Math.atan2(T.y,h),a1=Math.asin(clamp((2-P[j].y)/L,-1,1));if(h<.6){T.x=Math.abs(P[j].x-P[I['shin'+s]].x)>.5?Math.sign(P[j].x-P[I['shin'+s]].x):1;T.z=0;}_w.crossVectors(T,UP).normalize();_a.setFromAxisAngle(_w,clamp(a1-a0,0,1.7));this.G[j].premultiply(_a);this.child(j);}
+      const e=I['fore'+s],h=I['hand'+s];if(P[e].y<4.5){const d=P[h].clone();this.ik(I['arm'+s],e,h,d,_h.set(0,1,(s==='L'?-1:1)*.7).clone(),KEL,1);}
+    }
+    let m=1e9;for(let j=0;j<N;j++)if(o.lying||j>12)m=Math.min(m,P[j].y-FLR[j]);
+    const L=this.lift||0,want=o.lying?clamp(-m,-46,40):Math.max(0,Math.min(12,-m)),r=want>L?34:(o.lying?11:16);
+    this.lift=L+(want-L)*(1-Math.exp(-dt*r));
+    if(m+this.lift<-1.2)this.lift=Math.min(40,-m-1.2);          // hard stop
+    if(Math.abs(this.lift)>.01)for(const p of P)p.y+=this.lift;
   }
   write(){
     const P=this.P;
@@ -331,6 +346,7 @@ class Rig{
     for(const s of 'LR'){const h=I['hand'+s];this.toWorld(_v.copy(this.fist[s]).applyQuaternion(_a.copy(this.G[h]).multiply(this.A[h])).add(P[h]),W['fist'+s]);this.toWorld(P[I['foot'+s]],W['foot'+s]);this.toWorld(P[I['shin'+s]],W['shin'+s]);}
   }
 }
+const KEL=new V3(0,1,0),FLR=[11,10,11,9,8,8,6,4,4,8,6,4,4,8,4.5,3.5,1.6,8,4.5,3.5,1.6];
 const KUP=new V3(.62,.78,0),_m=new THREE.Matrix4(),RAD=[12,12,14,10,10,12,9,5.5,5.5,12,9,5.5,5.5,10,7,5.5,3,10,7,5.5,3];
 const ZAX=new V3(0,0,1),XAX=new V3(1,0,0),UP=new V3(0,1,0),_e=new THREE.Euler(),_h=new V3();
 window.TTE={Rig,CL,ss,clamp,SITES,SNAP:6+N*4+12};
