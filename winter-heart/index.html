@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Цасан дундах зүрх</title>
+<base href="/winter-heart/">
+<meta name="description" content="Хоёр хүн нэг гар дээр хамт тоглох пиксел адал явдалт тоглоом. 10 саад, 10 асуулт, 10-13 минут. Анхбаярын Анарын портфолио төсөл.">
+<meta property="og:title" content="Цасан дундах зүрх"><meta property="og:image" content="https://anar-portfoliov2.vercel.app/img/winter-hug.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Departure;src:url(font.otf)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:dark;background:#090d21;color:#fff1d6;font:16px/1.55 Departure,ui-monospace,monospace;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column}
+#view{flex:1;min-height:0;position:relative}
+#canvas{display:block;position:absolute;inset:0;width:100%;height:100%;outline:none;image-rendering:pixelated;touch-action:none}
+#cover{position:fixed;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:20px;overflow:auto;background:linear-gradient(#090d2199,#090d21e6),url(cover.png) center/cover;image-rendering:pixelated}
+h1{font-size:clamp(28px,7vw,52px);line-height:1.1;font-weight:400;margin:0 0 20px;text-shadow:0 4px 0 #090d21}
+#cover p{margin:0 auto 10px;max-width:60ch}
+#bar{width:min(360px,80vw);height:14px;margin:22px auto 8px;border:2px solid #fff1d6;padding:2px}
+#fill{height:100%;width:0;background:#ff8a5b}
+button{font:inherit;color:inherit;touch-action:none}
+#go{min-height:52px;padding:10px 34px;margin-top:22px;font-size:20px;color:#1a1230;background:#ffc86b;border:0;box-shadow:0 5px 0 #a8603a;cursor:pointer}
+#go:focus-visible,.tool:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.tool{position:absolute;right:8px;bottom:8px;z-index:2;width:44px;height:44px;background:#151d47b3;border:2px solid #fff1d666;font-size:20px;line-height:1;cursor:pointer}
+#pads{display:none}
+.touch.play #pads{display:flex;justify-content:space-between;align-items:flex-end;padding:10px;gap:8px;position:absolute;inset:auto 0 0 0;z-index:3;pointer-events:none}
+.side{display:flex;gap:10px;align-items:flex-end;pointer-events:auto}
+.pad{position:relative;width:min(124px,27vw);aspect-ratio:1;border-radius:50%;background:#151d4799;border:2px solid var(--c);touch-action:none}
+.pad i{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19%;border-radius:50%;background:var(--c);opacity:.75;transform:translate(var(--x,0),var(--y,0))}
+.act{width:min(68px,16vw);aspect-ratio:1;border-radius:50%;background:#151d47b3;border:2px solid var(--c);font-size:22px;padding:0}
+.act.on{background:var(--c);color:#151d47}
+.one{--c:#ff9aa5}.two{--c:#8fd0ff}
+.touch .tool{top:8px;bottom:auto}
+.touch #esc{right:60px}
+body:not(.touch.play) #esc{display:none}
+#nav{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:6;display:flex;gap:8px}
+.touch #nav{right:calc(max(8px,env(safe-area-inset-right)) + 52px)}
+#nav>*{min-height:44px;padding:8px 14px;font-size:14px;line-height:24px;background:#151d47b3;border:2px solid #fff1d640;color:#fff1d6;text-decoration:none;cursor:pointer}
+#nav>:hover{border-color:#ffc86b}
+.play #nav{display:none}
+@media(orientation:portrait){
+ .touch #view{flex:none;aspect-ratio:16/9;margin-top:8vh}
+ .touch.play #pads{position:static;flex:1;align-items:center}
+ .touch .side{flex-direction:column;align-items:center}
+ .touch .two{flex-direction:column-reverse}
+ .touch .pad{width:38vw}.touch .act{width:22vw}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="view">
+    <canvas id="canvas" tabindex="0">Таны браузер энэ тоглоомыг дэмжихгүй байна.</canvas>
+    <button class="tool" id="esc" aria-label="Түр зогсоох">II</button>
+    <button class="tool" id="full" aria-label="Бүтэн дэлгэц">⛶</button>
+  </div>
+  <div id="pads">
+    <div class="side one"><div class="pad" data-k="KeyW KeyS KeyA KeyD"><i></i></div><button class="act" data-k="KeyF">F</button></div>
+    <div class="side two"><button class="act" data-k="KeyK">K</button><div class="pad" data-k="ArrowUp ArrowDown ArrowLeft ArrowRight"><i></i></div></div>
+  </div>
+</div>
+<div id="cover"><div>
+  <h1>Цасан дундах зүрх</h1>
+  <p id="keys">Тоглогч 1: W A S D, үйлдэл F<br>Тоглогч 2: сумнууд, үйлдэл K<br>Тэврэлдэх: ойртоод F + K зэрэг</p>
+  <div id="bar"><div id="fill"></div></div>
+  <p id="msg">Ачаалж байна…</p>
+  <button id="go" hidden>Тоглож эхлэх</button>
+</div></div>
+<div id="nav"><a id="back" href="/#winter" hidden>← Портфолио</a><button id="adm">Админ</button></div>
+<script src="index.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), canvas = $('canvas'), view = $('view');
+const KEYS = {KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyF:'f',KeyK:'k'};
+const key = (code, down) => canvas.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', {code, key: KEYS[code] || code, bubbles: true, cancelable: true}));
+
+// Зөвхөн портфолио сайт дээр ажиллана (тоглоом өөрөө ч давхар шалгана: scripts/Main.gd)
+const HOME = 'https://anar-portfoliov2.vercel.app/';
+const allowed = /^anar-portfolio(v2|-omega|v2-[a-z0-9-]+-anar21|v2-anar21)\.vercel\.app$/.test(location.hostname);
+const embed = new URLSearchParams(location.search).has('embed');
+if (!embed) $('back').hidden = false;
+
+// stat: нэргүй тайлан. Зөвхөн бичих эрхтэй функц рүү илгээнэ, уншиж болохгүй.
+const API = 'https://npsbuuqqylgrpiazvctw.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_I0ikBblDa3xYCDpJYgugaQ_4uRsriHE';
+window.winterHeart = {
+  rpc: (name, body) => fetch(API + name, {method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json', apikey: KEY}, body: JSON.stringify(body)}),
+  // Тоглоомоос дуудна: тоглож байхад л товчлуурууд харагдана
+  playing: on => { document.body.classList.toggle('play', !!on); },
+  stat: text => { winterHeart.rpc('report_play', {p: JSON.parse(text)}).catch(() => {}); },
+};
+
+// Админ самбар: нууц үгийг сервер шалгаж, зөв бол л тоонуудыг буцаана
+$('adm').addEventListener('click', () => {
+  if (window.winterHeartAdmin) return winterHeartAdmin();
+  const s = document.createElement('script'); s.src = 'admin.js'; s.onload = () => winterHeartAdmin(); document.head.append(s);
+});
+
+// Canvas-ийн пикселийн хэмжээг дэлгэцтэй тааруулна
+const fit = () => {
+  const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+};
+if (matchMedia('(pointer: coarse)').matches) {
+  document.body.classList.add('touch');
+  $('keys').innerHTML = 'Зүүн талын товчлуур: тоглогч 1<br>Баруун талын товчлуур: тоглогч 2<br>Тэврэлдэх: ойртоод F + K зэрэг';
+}
+fit();
+new ResizeObserver(fit).observe(view);
+document.addEventListener('fullscreenchange', fit);
+
+// Мэдрэгчтэй дэлгэцийн удирдлага: товчлуурын даралт болгож дамжуулна
+for (const pad of document.querySelectorAll('.pad')) {
+  const codes = pad.dataset.k.split(' '), on = [false, false, false, false];
+  const set = want => want.forEach((v, i) => { if (v !== on[i]) { on[i] = v; key(codes[i], v); } });
+  const move = e => {
+    const r = pad.getBoundingClientRect();
+    let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+    const len = Math.hypot(x, y) || 1, far = len > .25, ux = x / len, uy = y / len;
+    set([far && uy < -.42, far && uy > .42, far && ux < -.42, far && ux > .42]);
+    const k = Math.min(len, .7) * r.width / 2;
+    pad.style.setProperty('--x', ux * k + 'px'); pad.style.setProperty('--y', uy * k + 'px');
+  };
+  const end = () => { set([false, false, false, false]); pad.style.setProperty('--x', 0); pad.style.setProperty('--y', 0); };
+  pad.addEventListener('pointerdown', e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); move(e); });
+  pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) move(e); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(t, end);
+}
+for (const b of document.querySelectorAll('.act')) {
+  const set = v => { if (b.classList.contains('on') !== v) { b.classList.toggle('on', v); key(b.dataset.k, v); } };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); set(true); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => set(false));
+}
+document.addEventListener('contextmenu', e => e.preventDefault());
+$('esc').addEventListener('click', () => { key('Escape', true); setTimeout(() => key('Escape', false), 60); canvas.focus(); });
+$('full').addEventListener('click', () => {
+  const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  p?.catch(() => { $('full').hidden = true; });
+  canvas.focus();
+});
+// Хуудсын хаана ч дарсан гар товчлуур тоглоом руу очно
+view.addEventListener('pointerdown', () => canvas.focus());
+
+const fail = err => { console.error(err); $('bar').hidden = true; $('msg').textContent = 'Тоглоом нээгдсэнгүй: ' + (err?.message || err); };
+const CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":9224484,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const missing = Engine.getMissingFeatures({threads: false});
+if (!allowed) {
+  $('bar').hidden = true; $('adm').hidden = true;
+  const a = document.createElement('a'); a.href = HOME + '#winter'; a.textContent = 'anar-portfoliov2.vercel.app'; a.style.color = '#ffc86b';
+  $('msg').replaceChildren('Энэ тоглоомыг зөвхөн портфолио сайтаас тоглоно: ', a);
+} else if (missing.length) fail(missing.join(', '));
+else {
+  const engine = new Engine({...CONFIG, canvas});
+  engine.startGame({onProgress: (now, total) => {
+    if (total > 0) { $('fill').style.width = now / total * 100 + '%'; $('msg').textContent = now < total ? `Ачаалж байна… ${Math.round(now / 1e6)} / ${Math.round(total / 1e6)} МБ` : 'Бэлдэж байна…'; }
+  }}).then(() => { $('bar').hidden = true; $('msg').hidden = true; $('go').hidden = false; $('go').focus(); }, fail);
+}
+$('go').addEventListener('click', () => { $('cover').hidden = true; canvas.focus(); });
+}
+</script>
+</body>
+</html>
+
