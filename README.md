@@ -18,4 +18,6 @@ UI/UX Engineer оюутны портфолио сайт. Статик сайт, 
 
 `winter-heart/` нь зөвхөн энэ сайтын хаяг дээр ажиллана, `vercel.json`-ийн header нь өөр сайтад iframe-ээр оруулахыг хаана. Домэйноо солибол `winter-heart/index.html`-ийн `allowed` болон тоглоомын `scripts/Main.gd`-ийн `_on_portfolio` хоёрыг засаж дахин export хийнэ.
 
+`video/winter-trailer.mp4` (1080p), `-720.mp4` (утас) нь 5 дахь төслийн трейлер; `P` массивын `trailer` талбараас тоглоно.
+
 Шинэчлэх: `index.html` доторх `P` массивт төслийн мэдээллийг засна.
